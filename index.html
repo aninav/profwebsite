@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anirudh Naveen</title>
+<meta name="description" content="Anirudh Naveen — builder, quant researcher, student. I make specialist tools legible for everyone else." />
+<meta name="author" content="Anirudh Naveen" />
+<meta property="og:title" content="Anirudh Naveen" />
+<meta property="og:description" content="Builder, quant researcher, student. I make specialist tools legible for everyone else." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0b0c10;
+    --bg-soft: #13151c;
+    --card: #15181f;
+    --border: #23262f;
+    --border-hi: #343846;
+    --text: #edeef2;
+    --text-dim: #9ea3b0;
+    --text-faint: #636874;
+    --accent: #e8b57a;
+    --accent-2: #7aa2e8;
+    --glow: rgba(232,181,122,0.14);
+    --maxw: 820px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f5f0;
+      --bg-soft: #efece4;
+      --card: #ffffff;
+      --border: #e4dfd3;
+      --border-hi: #d4cdbc;
+      --text: #191b20;
+      --text-dim: #52575f;
+      --text-faint: #8b8f99;
+      --accent: #b3792f;
+      --accent-2: #3f66b0;
+      --glow: rgba(179,121,47,0.1);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  /* Fallback: show the real cursor on touch / coarse pointers */
+  @media (pointer: coarse) { body { cursor: auto; } #cursor, #cursor-dot { display: none; } }
+
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Custom cursor ---------- */
+  #cursor, #cursor-dot {
+    position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+    border-radius: 50%; mix-blend-mode: difference;
+  }
+  #cursor {
+    width: 30px; height: 30px; border: 1.5px solid #fff;
+    transform: translate(-50%, -50%);
+    transition: width .22s ease, height .22s ease, background .22s ease, opacity .2s;
+  }
+  #cursor-dot { width: 5px; height: 5px; background: #fff; transform: translate(-50%, -50%); }
+  #cursor.hover { width: 54px; height: 54px; background: rgba(255,255,255,0.12); }
+
+  /* ---------- Progress bar ---------- */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 9998; transition: width .1s linear;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: saturate(150%) blur(12px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid transparent; transition: border-color .3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.06rem; letter-spacing: -0.01em; }
+  .brand:hover { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a { font-size: 0.88rem; color: var(--text-dim); position: relative; transition: color .18s; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; height: 1.5px; width: 0;
+    background: var(--accent); transition: width .22s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+  @media (max-width: 580px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  header.hero { position: relative; padding: 120px 0 80px; overflow: hidden; }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, var(--glow), transparent 68%);
+    top: -180px; left: 50%; transform: translateX(-50%); pointer-events: none; z-index: 0;
+    will-change: transform;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 0.78rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 22px;
+  }
+  /* Hero intro via TRANSITION (resting state = visible; animation is additive).
+     Hidden only when body has .js-anim AND the element hasn't yet gained .in.
+     If JS never runs or never adds .in, the element stays fully visible. */
+  .js-anim .kicker,
+  .js-anim .tagline,
+  .js-anim .hero-links {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .js-anim .kicker.in,
+  .js-anim .tagline.in,
+  .js-anim .hero-links.in { opacity: 1; transform: none; }
+  .hero h1 {
+    font-family: "Fraunces", serif; font-weight: 600;
+    font-size: clamp(2.7rem, 9vw, 4.6rem); line-height: 1.0; letter-spacing: -0.025em;
+    margin-bottom: 26px;
+  }
+  .hero h1 .ch { display: inline-block; }
+  .js-anim .hero h1 .ch {
+    opacity: 0; transform: translateY(0.5em) rotate(4deg);
+    animation: charIn .5s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes charIn { to { opacity: 1; transform: none; } }
+  .hero h1 .space { width: 0.28em; }
+
+  .tagline {
+    font-size: clamp(1.1rem, 2.6vw, 1.42rem); color: var(--text-dim); max-width: 600px;
+    margin-bottom: 36px;
+  }
+  .tagline .hl { color: var(--text); font-weight: 500; position: relative; }
+  .tagline .hl::after {
+    content: ""; position: absolute; left: -2px; right: -2px; bottom: 1px; height: 7px;
+    background: var(--glow); z-index: -1; border-radius: 2px;
+  }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 13px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+    border: 1px solid var(--border-hi); font-size: 0.92rem; font-weight: 500; color: var(--text-dim);
+    transition: transform .2s, border-color .2s, color .2s, background .2s; position: relative;
+  }
+  .btn:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #140d03; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn .arrow { transition: transform .2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* ---------- Marquee strip ---------- */
+  .strip {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    overflow: hidden; white-space: nowrap; padding: 14px 0; background: var(--bg-soft);
+  }
+  .strip-track { display: inline-block; animation: marquee 26s linear infinite; }
+  .strip:hover .strip-track { animation-play-state: paused; }
+  .strip span {
+    font-family: "JetBrains Mono", monospace; font-size: 0.82rem; color: var(--text-faint);
+    margin: 0 26px; letter-spacing: 0.04em;
+  }
+  .strip .dot { color: var(--accent); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 76px 0; position: relative; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 0.74rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); opacity: .6; }
+  section h2 {
+    font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(1.7rem, 4vw, 2.3rem);
+    letter-spacing: -0.02em; margin-bottom: 26px; line-height: 1.1;
+  }
+  .prose p { color: var(--text-dim); margin-bottom: 18px; font-size: 1.05rem; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; gap: 18px; }
+  .project {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px 28px; position: relative; overflow: hidden;
+    transition: border-color .25s, transform .25s;
+  }
+  .project::before {
+    content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(500px circle at var(--mx,50%) var(--my,0%), var(--glow), transparent 40%);
+    pointer-events: none;
+  }
+  .project:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+  .project:hover::before { opacity: 1; }
+  .project-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
+  .project-head h3 { font-size: 1.22rem; font-weight: 600; letter-spacing: -0.01em; }
+  .project-head .role { font-family: "JetBrains Mono", monospace; font-size: 0.71rem; color: var(--text-faint); white-space: nowrap; }
+  .project p { color: var(--text-dim); font-size: 1rem; margin-bottom: 15px; }
+  .metric { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: "JetBrains Mono", monospace; font-size: 0.7rem; padding: 4px 10px; border-radius: 7px;
+    background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-faint);
+  }
+
+  /* ---------- Mini grid ---------- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 580px) { .grid2 { grid-template-columns: 1fr; } }
+  .mini {
+    border: 1px solid var(--border); border-radius: 13px; padding: 20px 22px; background: var(--card);
+    transition: transform .22s, border-color .22s;
+  }
+  .mini:hover { transform: translateY(-3px); border-color: var(--border-hi); }
+  .mini h4 { font-size: 1.04rem; font-weight: 600; margin-bottom: 6px; }
+  .mini h4 .ico { color: var(--accent); margin-right: 7px; }
+  .mini p { font-size: 0.92rem; color: var(--text-dim); }
+
+  /* ---------- Big quote ---------- */
+  .pull {
+    font-family: "Fraunces", serif; font-style: italic; font-weight: 500;
+    font-size: clamp(1.5rem, 4.4vw, 2.3rem); line-height: 1.3; letter-spacing: -0.015em;
+    color: var(--text); max-width: 680px;
+  }
+  .pull .q { color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 56px 0 72px; border-top: 1px solid var(--border); color: var(--text-faint); font-size: 0.88rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  footer a:hover { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .001s !important; }
+    .reveal, .kicker, .tagline, .hero-links { opacity: 1 !important; transform: none !important; }
+    .hero h1 .ch { opacity: 1 !important; transform: none !important; }
+    body { cursor: auto; } #cursor, #cursor-dot { display: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" data-hover>Anirudh Naveen</a>
+    <div class="nav-links">
+      <a href="#about" data-hover>About</a>
+      <a href="#work" data-hover>Work</a>
+      <a href="#more" data-hover>More</a>
+      <a href="#contact" data-hover>Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-glow" id="glow"></div>
+  <div class="wrap">
+    <p class="kicker">Builder · Quant researcher · Student</p>
+    <h1 id="name">Anirudh Naveen</h1>
+    <p class="tagline">
+      I take things only <span class="hl">specialists</span> can do and make them
+      usable for everyone else — a quant platform with real users, a paper on how
+      markets breathe, a robot that learned to draw.
+    </p>
+    <div class="hero-links">
+      <a class="btn primary" href="#work" data-hover>See the work <span class="arrow">↓</span></a>
+      <a class="btn" href="https://github.com/aninav" target="_blank" rel="noopener" data-hover>GitHub <span class="arrow">↗</span></a>
+      <a class="btn" href="#contact" data-hover>Contact</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track" id="strip">
+    <span>Quantitative research <span class="dot">◆</span></span>
+    <span>Computer vision <span class="dot">◆</span></span>
+    <span>Full-stack <span class="dot">◆</span></span>
+    <span>Econometrics <span class="dot">◆</span></span>
+    <span>Nonprofit tech <span class="dot">◆</span></span>
+    <span>Systematic trading <span class="dot">◆</span></span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap reveal">
+    <p class="eyebrow">About</p>
+    <h2>I learn by building.</h2>
+    <div class="prose">
+      <p>
+        Most of my projects start the same way: I hit a problem I can't buy my way
+        out of, so I write the tool myself — then keep going until other people can
+        use it too.
+      </p>
+      <p>
+        I taught myself quantitative trading and it turned into <strong>AlphaForge
+        Terminal</strong>, a systematic research platform I run as sole developer.
+        That work raised a question I couldn't shake — why does the market get loud
+        around events everyone already saw coming? — which became a co-authored
+        <strong>econometrics paper</strong>. And as CTO of <strong>The HEAL
+        Project</strong>, I build the platform behind a nonprofit making teen health
+        education free.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Five things I made.</h2>
+    </div>
+    <div class="projects">
+
+      <article class="project reveal" data-tilt>
+        <div class="project-head">
+          <h3>AlphaForge Terminal</h3>
+          <span class="role">Founder · Sole dev</span>
+        </div>
+        <p>
+          A systematic quant research and backtesting platform with real users. I
+          built the whole research loop, from strategy definition to walk-forward
+          validation. My trend-following strategy returned a
+          <span class="metric">13% CAGR</span> at a <span class="metric">0.91
+          Sharpe</span> with a −18.7% max drawdown over 25 years of data —
+          beating SPY by ~2.3%/year.
+        </p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Backtesting</span><span class="tag">Quant research</span><span class="tag">Systematic trading</span></div>
+      </article>
+
+      <article class="project reveal" data-tilt>
+        <div class="project-head">
+          <h3>Macro Announcements &amp; Intraday Volatility</h3>
+          <span class="role">Research · SSRN</span>
+        </div>
+        <p>
+          An econometrics paper on how scheduled macroeconomic announcements shape
+          intraday volatility in SPY and QQQ, mentored by Dr. Philip Lavin. It
+          started as a question my own trading kept raising and became a formal,
+          testable claim.
+        </p>
+        <div class="tags"><span class="tag">Econometrics</span><span class="tag">Volatility</span><span class="tag">Financial research</span></div>
+      </article>
+
+      <article class="project reveal" data-tilt>
+        <div class="project-head">
+          <h3>Vectorizer — ML Drawing Robot</h3>
+          <span class="role">Builder</span>
+        </div>
+        <p>
+          A classical computer-vision pipeline that turns photographs into
+          pen-plotter toolpaths for a two-axis drawing robot. Built on OpenCV,
+          shipped as a Flask app on Vercel with a CLI — no neural net, just
+          carefully engineered edge detection and path planning.
+        </p>
+        <div class="tags"><span class="tag">OpenCV</span><span class="tag">Computer vision</span><span class="tag">Flask</span><span class="tag">Vercel</span></div>
+      </article>
+
+      <article class="project reveal" data-tilt>
+        <div class="project-head">
+          <h3>The HEAL Project — Platform</h3>
+          <span class="role">CTO</span>
+        </div>
+        <p>
+          I rebuilt and deployed the web platform for a student-led 501(c)(3) making
+          teen health education free: a React + Vite site with a journal, author
+          profiles, a chapters directory, and fellowship and ambassador pages.
+        </p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Nonprofit</span></div>
+      </article>
+
+      <article class="project reveal" data-tilt>
+        <div class="project-head">
+          <h3>Ascend — Placement Tracking</h3>
+          <span class="role">Intern build</span>
+        </div>
+        <p>
+          A Salesforce system I built as an intern at the Ascend Institute (Dallas
+          College) to track student job placements and surface skills gaps across
+          the college — building something new inside an institution, not from a
+          blank repo.
+        </p>
+        <div class="tags"><span class="tag">Salesforce</span><span class="tag">Systems</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="pull-sec">
+  <div class="wrap reveal">
+    <p class="pull">
+      <span class="q">“</span>Take something only specialists can do, and make it
+      legible for everyone else.<span class="q">”</span>
+    </p>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Also in the works</p>
+      <h2>More projects &amp; roles.</h2>
+    </div>
+    <div class="grid2">
+      <div class="mini reveal"><h4><span class="ico">→</span>Bulletproof</h4><p>A free Chrome extension for coding-interview prep that diagnoses your data-structure weak spots and tells you what to study next.</p></div>
+      <div class="mini reveal"><h4><span class="ico">→</span>Accord</h4><p>A fragrance rating and discovery app — "Beli, but for fragrances." Built for the Congressional App Challenge.</p></div>
+      <div class="mini reveal"><h4><span class="ico">→</span>Allergen Sense</h4><p>A location-based allergen-mapping app on the Google Pollen API, built freshman year for the Congressional App Challenge.</p></div>
+      <div class="mini reveal"><h4><span class="ico">→</span>Coppell Finance Club</h4><p>Co-founder &amp; CTO. Grew it from 13 to 119 members; built the site, curriculum decks, and ran workshops on valuation and markets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond">
+  <div class="wrap reveal">
+    <p class="eyebrow">Outside the terminal</p>
+    <h2>Beyond code.</h2>
+    <div class="prose">
+      <p>
+        I play <strong>competitive tennis</strong> and captained my high school team,
+        where I also help as a manager and sports-information intern. Away from
+        screens I keep an art practice going — which, it turns out, is where a lot of
+        the good ideas start.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk.</h2>
+    <div class="prose">
+      <p>
+        The best window into what I'm building is my GitHub. I'm always up for a
+        conversation about quant research, shipping software, or anything in between.
+      </p>
+    </div>
+    <div class="hero-links" style="margin-top:24px;">
+      <a class="btn primary" href="https://github.com/aninav" target="_blank" rel="noopener" data-hover>github.com/aninav <span class="arrow">↗</span></a>
+      <!-- Add your email when ready:
+      <a class="btn" href="mailto:you@example.com" data-hover>Email</a>
+      -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Anirudh Naveen</span>
+    <span>Built from scratch · GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Only opt into entrance animations when motion is allowed. If this class is
+     never added (no JS, or reduced motion), hero content stays fully visible. */
+  if (!reduce) {
+    document.body.classList.add("js-anim");
+    // Staggered reveal via transition (settles to the visible resting state).
+    var seq = [[".kicker",120],[".tagline",900],[".hero-links",1050]];
+    seq.forEach(function (pair) {
+      var el = document.querySelector(pair[0]);
+      if (el) setTimeout(function(){ el.classList.add("in"); }, pair[1]);
+    });
+  }
+
+  /* ----- Animate name, char by char (progressive enhancement) ----- */
+  var nameEl = document.getElementById("name");
+  var text = nameEl.textContent.trim();
+  nameEl.setAttribute("aria-label", text);
+  if (!reduce) nameEl.textContent = "";
+  var delay = 0.35;
+  (reduce ? [] : text.split("")).forEach(function (c) {
+    if (c === " ") {
+      var s = document.createElement("span");
+      s.className = "ch space"; s.innerHTML = "&nbsp;";
+      nameEl.appendChild(s); delay += 0.035; return;
+    }
+    var span = document.createElement("span");
+    span.className = "ch"; span.textContent = c;
+    span.style.animationDelay = delay + "s";
+    nameEl.appendChild(span); delay += 0.045;
+  });
+
+  /* ----- Duplicate marquee for seamless loop ----- */
+  var strip = document.getElementById("strip");
+  if (strip) strip.innerHTML += strip.innerHTML;
+
+  /* ----- Scroll progress + nav border ----- */
+  var progress = document.getElementById("progress");
+  var nav = document.getElementById("nav");
+  function onScroll() {
+    var h = document.documentElement;
+    var scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    progress.style.width = (scrolled * 100) + "%";
+    nav.classList.toggle("scrolled", h.scrollTop > 10);
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ----- Reveal on scroll ----- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  if (reduce) return;
+
+  /* ----- Custom cursor ----- */
+  var cur = document.getElementById("cursor");
+  var dot = document.getElementById("cursor-dot");
+  var cx = window.innerWidth / 2, cy = window.innerHeight / 2, tx = cx, ty = cy;
+  document.addEventListener("mousemove", function (e) {
+    tx = e.clientX; ty = e.clientY;
+    dot.style.left = tx + "px"; dot.style.top = ty + "px";
+  });
+  (function raf() {
+    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+    cur.style.left = cx + "px"; cur.style.top = cy + "px";
+    requestAnimationFrame(raf);
+  })();
+  document.querySelectorAll("a, button, [data-hover], .project, .mini").forEach(function (el) {
+    el.addEventListener("mouseenter", function () { cur.classList.add("hover"); });
+    el.addEventListener("mouseleave", function () { cur.classList.remove("hover"); });
+  });
+
+  /* ----- Hero glow parallax ----- */
+  var glow = document.getElementById("glow");
+  document.addEventListener("mousemove", function (e) {
+    var dx = (e.clientX / window.innerWidth - 0.5) * 40;
+    var dy = (e.clientY / window.innerHeight - 0.5) * 40;
+    glow.style.transform = "translateX(-50%) translate(" + dx + "px," + dy + "px)";
+  });
+
+  /* ----- Project card spotlight follow ----- */
+  document.querySelectorAll(".project").forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
