@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Anirudh Naveen</title>
 <meta name="description" content="Anirudh Naveen — aspiring cs c/o '31." />
-<meta name="theme-color" content="#0d0d0f" />
+<meta name="theme-color" content="#000000" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0d0d0f;
+    --bg:#000000;
     --name:#f1f1f3;
-    --text:#9c9ca2;      /* lighter grey body */
-    --bright:#c6c6cb;    /* company names / emphasis */
-    --dim:#7d7d83;       /* section labels */
-    --faint:#5f5f66;     /* years / footer */
+    --text:#9c9ca2;
+    --bright:#c6c6cb;
+    --dim:#7d7d83;
+    --faint:#5f5f66;
     --sans:"Inter",system-ui,-apple-system,sans-serif;
     --serif:"Newsreader",Georgia,"Times New Roman",serif;
   }
@@ -30,16 +30,15 @@
   .wrap{ width:100%; max-width:560px; }
   a{ color:inherit; text-decoration:none; }
 
-  /* header */
-  .name{ font-family:var(--serif); font-weight:500; font-size:28px; color:var(--name);
-    text-align:center; letter-spacing:.01em; }
-  .links{ display:flex; justify-content:center; gap:18px; margin-top:16px; font-size:14px; }
-  .links a{ color:var(--text); position:relative; }
-  .links a:hover{ color:var(--name); }
-  .links a::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
-    background:currentColor; opacity:0; transition:opacity .2s; }
-  .links a:hover::after{ opacity:.5; }
+  .name{ font-family:var(--serif); font-weight:500; font-size:28px; color:var(--name); text-align:center; letter-spacing:.01em; }
 
+  /* social icons */
+  .social{ display:flex; justify-content:center; align-items:center; gap:20px; margin-top:16px; }
+  .social a{ color:var(--text); display:inline-flex; transition:color .18s, transform .18s; }
+  .social a:hover{ color:var(--name); transform:translateY(-1px); }
+  .sicon{ width:20px; height:20px; display:block; object-fit:contain; }
+
+  /* main tabs */
   .tabs{ display:flex; justify-content:center; gap:22px; margin-top:22px; font-size:14px; }
   .tab{ color:var(--dim); cursor:pointer; background:none; border:0; font:inherit; padding:0;
     display:inline-flex; align-items:center; gap:7px; transition:color .18s; }
@@ -48,44 +47,41 @@
   .tab.active{ color:var(--name); }
   .tab.active .dot{ opacity:1; }
 
+  section[data-panel][hidden]{ display:none; }
   .intro{ margin-top:34px; }
 
-  section[data-panel]{ margin-top:30px; }
-  section[hidden]{ display:none; }
-
   .label{ color:var(--dim); margin:30px 0 12px; }
-  .label:first-child{ margin-top:0; }
 
-  /* lists */
   ul.wins{ list-style:none; display:flex; flex-direction:column; gap:10px; }
   ul.wins li{ position:relative; padding-left:20px; }
   ul.wins li::before{ content:"•"; position:absolute; left:4px; color:var(--faint); }
+  .logo{ height:16px; width:auto; vertical-align:-0.2em; margin:0 1px; border-radius:3px; }
 
-  .made{ display:flex; flex-direction:column; gap:10px; }
+  /* sub tabs */
+  .subtabs{ display:flex; gap:20px; margin:30px 0 16px; font-size:13.5px; }
+  .subtab{ color:var(--dim); cursor:pointer; background:none; border:0; font:inherit; padding:0;
+    display:inline-flex; align-items:center; gap:6px; transition:color .18s; }
+  .subtab:hover{ color:var(--text); }
+  .subtab .dot{ width:4px; height:4px; border-radius:50%; background:currentColor; opacity:0; transition:opacity .18s; }
+  .subtab.active{ color:var(--name); }
+  .subtab.active .dot{ opacity:1; }
+  [data-sub][hidden]{ display:none; }
 
-  /* inline logos */
-  .logo{ height:15px; width:auto; vertical-align:-0.18em; margin:0 1px; border-radius:3px; }
-
-  /* experience */
-  .exp{ display:flex; flex-direction:column; gap:18px; }
-  .exp-row{ display:flex; gap:12px; align-items:flex-start; }
-  .exp-logo{ height:22px; width:22px; border-radius:5px; object-fit:cover; flex:0 0 auto; margin-top:1px; }
-  .exp-main{ flex:1; min-width:0; }
-  .exp-top{ display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
+  .rows{ display:flex; flex-direction:column; gap:18px; }
+  .row{ display:flex; gap:12px; align-items:flex-start; }
+  .rlogo{ height:22px; width:22px; border-radius:5px; object-fit:cover; flex:0 0 auto; margin-top:1px; }
+  .rmain{ flex:1; min-width:0; }
+  .rtop{ display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
   .co{ color:var(--bright); font-weight:500; }
   .role{ color:var(--text); font-size:14px; white-space:nowrap; }
   .detail{ margin-top:6px; font-size:13.5px; color:var(--text); line-height:1.55; }
 
-  /* beyond */
+  .made{ display:flex; flex-direction:column; gap:10px; }
   .interests{ color:var(--text); line-height:1.9; }
-  .soon{ margin-top:26px; color:var(--faint); font-style:italic; }
-
+  .soon{ color:var(--faint); font-style:italic; }
   .footer{ margin-top:48px; text-align:center; color:var(--faint); font-size:12px; }
 
-  @media (max-width:420px){
-    .exp-top{ flex-direction:column; gap:2px; }
-    .role{ white-space:normal; }
-  }
+  @media (max-width:420px){ .rtop{ flex-direction:column; gap:2px; } .role{ white-space:normal; } }
 </style>
 </head>
 <body>
@@ -93,21 +89,27 @@
 
   <h1 class="name">Anirudh Naveen</h1>
 
-  <nav class="links">
-    <a href="https://github.com/aninav" target="_blank" rel="noopener">github</a>
-    <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
-    <a href="mailto:anirudhnaveen9@gmail.com">email</a>
-  </nav>
+  <div class="social">
+    <a href="#" aria-label="LinkedIn"><img class="sicon" src="logos/linkedin.png" alt="LinkedIn" onerror="this.closest('a').style.display='none'"></a>
+    <a href="https://github.com/aninav" target="_blank" rel="noopener" aria-label="GitHub"><img class="sicon" src="logos/github.png" alt="GitHub" onerror="this.closest('a').style.display='none'"></a>
+    <a href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume">
+      <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 3v5h5"/>
+        <path d="M9 13h6M9 17h6M9 9h1.5"/>
+      </svg>
+    </a>
+  </div>
 
   <div class="tabs">
     <button class="tab active" data-tab="work"><span class="dot"></span>work</button>
-    <button class="tab" data-tab="beyond"><span class="dot"></span>beyond</button>
+    <button class="tab" data-tab="mindset"><span class="dot"></span>mindset</button>
   </div>
-
-  <p class="intro">aspiring cs c/o '31. i see myself as an ambitious and innovative visionary.</p>
 
   <!-- WORK -->
   <section data-panel="work">
+    <p class="intro">aspiring cs c/o '31. i see myself as an ambitious and innovative visionary.</p>
+
     <p class="label">wins:</p>
     <ul class="wins">
       <li>led lunar rover design @ <img class="logo" src="logos/nasa.png" alt="NASA" onerror="this.remove()"></li>
@@ -118,26 +120,48 @@
       <li>built alphaforge terminal</li>
     </ul>
 
-    <p class="label">experience</p>
-    <div class="exp">
-      <div class="exp-row">
-        <img class="exp-logo" src="logos/dallas.png" alt="" onerror="this.style.visibility='hidden'">
-        <div class="exp-main">
-          <div class="exp-top"><span class="co">Ascend Institute</span><span class="role">CRM &amp; Data Intern</span></div>
-          <div class="detail">built a salesforce framework designed to serve campus-wide — 130k+ students: a web-to-case lead pipeline, and a model separating employer-verified from self-reported placements.</div>
+    <!-- sub tabs -->
+    <div class="subtabs">
+      <button class="subtab active" data-subtab="experience"><span class="dot"></span>experience</button>
+      <button class="subtab" data-subtab="publications"><span class="dot"></span>publications</button>
+      <button class="subtab" data-subtab="community"><span class="dot"></span>community</button>
+    </div>
+
+    <div data-sub="experience">
+      <div class="rows">
+        <div class="row">
+          <img class="rlogo" src="logos/dallas.png" alt="" onerror="this.style.visibility='hidden'">
+          <div class="rmain">
+            <div class="rtop"><span class="co">Ascend Institute</span><span class="role">CRM &amp; Data Intern</span></div>
+            <div class="detail">built a salesforce framework designed to serve campus-wide — 130k+ students: a web-to-case lead pipeline, and a model separating employer-verified from self-reported placements.</div>
+          </div>
         </div>
+        <div class="row"><img class="rlogo" src="logos/heal.png" alt="" onerror="this.style.visibility='hidden'">
+          <div class="rmain"><div class="rtop"><span class="co">The HEAL Project</span><span class="role">CTO</span></div></div></div>
+        <div class="row"><img class="rlogo" src="logos/mines.png" alt="" onerror="this.style.visibility='hidden'">
+          <div class="rmain"><div class="rtop"><span class="co">Colorado School of Mines</span><span class="role">AI Developer · Mathify</span></div></div></div>
+        <div class="row"><img class="rlogo" src="logos/alphaforge.png" alt="" onerror="this.style.visibility='hidden'">
+          <div class="rmain"><div class="rtop"><span class="co">AlphaForge Terminal</span><span class="role">Founder &amp; Sole Dev</span></div></div></div>
       </div>
-      <div class="exp-row">
-        <img class="exp-logo" src="logos/heal.png" alt="" onerror="this.style.visibility='hidden'">
-        <div class="exp-main"><div class="exp-top"><span class="co">The HEAL Project</span><span class="role">CTO</span></div></div>
+    </div>
+
+    <div data-sub="publications" hidden>
+      <div class="rows">
+        <div class="row"><div class="rmain">
+          <div class="rtop"><span class="co">Scheduled Macroeconomic Announcements &amp; Intraday Volatility</span><span class="role">SSRN</span></div>
+          <div class="detail">co-authored, mentored by Philip Lavin, PhD. a python pipeline over 230k+ intraday points across 630 macro announcements (2020–2025); post-event volatility ran ~2.5× pre-event.</div>
+        </div></div>
       </div>
-      <div class="exp-row">
-        <img class="exp-logo" src="logos/mines.png" alt="" onerror="this.style.visibility='hidden'">
-        <div class="exp-main"><div class="exp-top"><span class="co">Colorado School of Mines</span><span class="role">AI Developer · Mathify</span></div></div>
-      </div>
-      <div class="exp-row">
-        <img class="exp-logo" src="logos/alphaforge.png" alt="" onerror="this.style.visibility='hidden'">
-        <div class="exp-main"><div class="exp-top"><span class="co">AlphaForge Terminal</span><span class="role">Founder &amp; Sole Dev</span></div></div>
+    </div>
+
+    <div data-sub="community" hidden>
+      <div class="rows">
+        <div class="row"><div class="rmain"><div class="rtop"><span class="co">Coppell Finance Club</span><span class="role">CTO</span></div>
+          <div class="detail">built the club site and 25 curriculum decks on valuation and markets.</div></div></div>
+        <div class="row"><div class="rmain"><div class="rtop"><span class="co">SciTech Discovery Center MakerSpace</span><span class="role">STEM Educator</span></div>
+          <div class="detail">ran arduino &amp; build stations for 170+ kids.</div></div></div>
+        <div class="row"><div class="rmain"><div class="rtop"><span class="co">Perot Museum</span><span class="role">ConnecTEEN Volunteer</span></div></div></div>
+        <div class="row"><div class="rmain"><div class="rtop"><span class="co">Scottish Rite for Children</span><span class="role">Junior Volunteer</span></div></div></div>
       </div>
     </div>
 
@@ -148,13 +172,14 @@
       <div>Mathify — an AI math tutor</div>
       <div>Bulletproof — interview-prep chrome extension</div>
     </div>
-  </section>
 
-  <!-- BEYOND -->
-  <section data-panel="beyond" hidden>
     <p class="label">other things i&rsquo;m into:</p>
     <p class="interests">chess · cologne · engineering · poetry · sports photography · drawing · video games · tennis · the gym · food</p>
-    <p class="soon">more here soon — your mindset stuff goes in this tab.</p>
+  </section>
+
+  <!-- MINDSET -->
+  <section data-panel="mindset" hidden>
+    <p class="intro soon" style="margin-top:34px;">— mindset. coming soon.</p>
   </section>
 
   <p class="footer">that&rsquo;s about it.</p>
@@ -162,13 +187,20 @@
 </div>
 
 <script>
+  // main tabs
   const tabs = document.querySelectorAll('.tab');
   const panels = document.querySelectorAll('[data-panel]');
-  function show(name){
-    panels.forEach(p => p.hidden = (p.dataset.panel !== name));
-    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
-  }
-  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  tabs.forEach(t => t.addEventListener('click', () => {
+    panels.forEach(p => p.hidden = (p.dataset.panel !== t.dataset.tab));
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+  }));
+  // sub tabs
+  const subtabs = document.querySelectorAll('.subtab');
+  const subs = document.querySelectorAll('[data-sub]');
+  subtabs.forEach(t => t.addEventListener('click', () => {
+    subs.forEach(s => s.hidden = (s.dataset.sub !== t.dataset.subtab));
+    subtabs.forEach(x => x.classList.toggle('active', x === t));
+  }));
 </script>
 </body>
 </html>
