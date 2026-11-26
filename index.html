@@ -2,441 +2,173 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Anirudh Naveen</title>
-<meta name="description" content="Anirudh Naveen — a desk of things I love. Chess, cologne, engineering, poetry, sports photography, drawing, games, the gym, food, and the work. Have a poke around." />
-<meta name="author" content="Anirudh Naveen" />
-<meta name="theme-color" content="#FFEDE1" />
-<meta property="og:title" content="Anirudh Naveen" />
-<meta property="og:description" content="A desk of things I love — the objects are the navigation. Have a poke around." />
-<meta property="og:type" content="website" />
-
+<meta name="description" content="Anirudh Naveen — aspiring cs c/o '31." />
+<meta name="theme-color" content="#0d0d0f" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --peach:#FFEDE1; --ivory:#F9FBF2; --cyan:#D7F9FF; --peri:#AFCBFF; --navy:#0E1C36;
-    --navy-70:rgba(14,28,54,.7); --navy-45:rgba(14,28,54,.45); --navy-18:rgba(14,28,54,.18); --navy-10:rgba(14,28,54,.09);
-    --ease:cubic-bezier(.2,.75,.25,1);
-    --disp:"Instrument Serif",Georgia,serif;
-    --hand:"Caveat",cursive;
-    --body:"Newsreader",Georgia,serif;
-    --mono:"Space Mono",ui-monospace,monospace;
+    --bg:#0d0d0f;
+    --name:#f1f1f3;
+    --text:#9c9ca2;      /* lighter grey body */
+    --bright:#c6c6cb;    /* company names / emphasis */
+    --dim:#7d7d83;       /* section labels */
+    --faint:#5f5f66;     /* years / footer */
+    --sans:"Inter",system-ui,-apple-system,sans-serif;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{ -webkit-text-size-adjust:100% }
+  html{-webkit-text-size-adjust:100%}
   body{
-    min-height:100vh; color:var(--navy); font-family:var(--body);
-    background:var(--ivory); overflow-x:hidden; -webkit-font-smoothing:antialiased;
+    background:var(--bg); color:var(--text); font-family:var(--sans);
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    display:flex; justify-content:center; padding:72px 22px 90px;
   }
-  ::selection{ background:var(--peri); color:var(--navy) }
-  a{ color:inherit }
+  .wrap{ width:100%; max-width:560px; }
+  a{ color:inherit; text-decoration:none; }
 
-  /* ---------- layered pastel backdrop ---------- */
-  .bg{ position:fixed; inset:0; z-index:-2; overflow:hidden;
-    background:
-      radial-gradient(130% 90% at 18% 6%, var(--peach) 0%, rgba(255,237,225,0) 46%),
-      radial-gradient(120% 90% at 92% 96%, var(--cyan) 0%, rgba(215,249,255,0) 50%),
-      var(--ivory);
-  }
-  .bg .blob{ position:absolute; border-radius:50%; filter:blur(10px); opacity:.55 }
-  .bg .b1{ width:46vw; height:46vw; left:-12vw; bottom:-16vw; background:radial-gradient(circle at 40% 40%, var(--peri), rgba(175,203,255,0) 70%) }
-  .bg .b2{ width:38vw; height:38vw; right:-10vw; top:-12vw; background:radial-gradient(circle at 50% 50%, var(--peach), rgba(255,237,225,0) 70%) }
-  /* faint dotted paper grid */
-  .bg .dots{ position:absolute; inset:0; opacity:.5;
-    background-image:radial-gradient(var(--navy-10) 1px, transparent 1.4px);
-    background-size:30px 30px; mask-image:radial-gradient(90% 80% at 50% 45%, #000 20%, transparent 80%);
-    -webkit-mask-image:radial-gradient(90% 80% at 50% 45%, #000 20%, transparent 80%); }
-  .grain{ position:fixed; inset:-50%; z-index:-1; pointer-events:none; opacity:.035; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+  /* header */
+  .name{ font-family:var(--serif); font-weight:500; font-size:28px; color:var(--name);
+    text-align:center; letter-spacing:.01em; }
+  .links{ display:flex; justify-content:center; gap:18px; margin-top:16px; font-size:14px; }
+  .links a{ color:var(--text); position:relative; }
+  .links a:hover{ color:var(--name); }
+  .links a::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+    background:currentColor; opacity:0; transition:opacity .2s; }
+  .links a:hover::after{ opacity:.5; }
 
-  /* ---------- top corners (minimal, not a navbar) ---------- */
-  .corner{ position:fixed; top:26px; z-index:30; font-family:var(--mono); font-size:.72rem; letter-spacing:.02em; color:var(--navy-70) }
-  .corner.l{ left:30px }
-  .corner.r{ right:30px; display:flex; gap:18px }
-  .corner a{ text-decoration:none; color:var(--navy-70); position:relative }
-  .corner a:hover{ color:var(--navy) }
-  .corner.r a::after{ content:""; position:absolute; left:0; right:0; bottom:-3px; height:1.5px; background:var(--navy); transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease) }
-  .corner.r a:hover::after{ transform:scaleX(1) }
+  .tabs{ display:flex; justify-content:center; gap:22px; margin-top:22px; font-size:14px; }
+  .tab{ color:var(--dim); cursor:pointer; background:none; border:0; font:inherit; padding:0;
+    display:inline-flex; align-items:center; gap:7px; transition:color .18s; }
+  .tab:hover{ color:var(--text); }
+  .tab .dot{ width:5px; height:5px; border-radius:50%; background:currentColor; opacity:0; transition:opacity .18s; }
+  .tab.active{ color:var(--name); }
+  .tab.active .dot{ opacity:1; }
 
-  /* ---------- the stage ---------- */
-  .stage{ position:relative; width:100%; height:100svh; min-height:640px; overflow:hidden }
+  .intro{ margin-top:34px; }
 
-  /* handwritten identity — the focal point */
-  .identity{ position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); z-index:4; text-align:center; pointer-events:none; width:min(560px,86vw) }
-  .identity .hi{ font-family:var(--hand); font-weight:700; color:var(--navy);
-    font-size:clamp(3.2rem,9vw,6.4rem); line-height:.86; letter-spacing:-.01em; }
-  .identity .hi .nm{ position:relative; white-space:nowrap }
-  .identity .hi .nm::after{ content:""; position:absolute; left:-2%; right:-2%; bottom:.08em; height:.14em; border-radius:4px;
-    background:var(--peri); z-index:-1; transform:scaleX(var(--uw,0)); transform-origin:left; transition:transform 1s var(--ease) .5s }
-  .identity.in .hi .nm::after{ --uw:1 }
-  .identity .sub{ font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--navy-45); margin-top:22px }
-  .identity .sub b{ color:var(--navy); font-weight:400; border-bottom:1.5px solid var(--peri); padding-bottom:1px }
+  section[data-panel]{ margin-top:30px; }
+  section[hidden]{ display:none; }
 
-  /* object buttons */
-  .obj{
-    --px:0px; --py:0px;
-    position:absolute; left:var(--x); top:var(--y); width:var(--s); height:auto;
-    transform:translate(calc(-50% + var(--px)), calc(-50% + var(--py))) rotate(var(--r));
-    border:0; background:none; padding:0; cursor:pointer; z-index:2;
-    transition:transform .5s var(--ease);
-    -webkit-tap-highlight-color:transparent;
-  }
-  .obj .in{ position:relative; display:block; transform:translateY(0) scale(1);
-    transition:transform .45s var(--ease), filter .35s var(--ease);
-    filter:drop-shadow(0 12px 16px rgba(14,28,54,.16));
-    animation:bob var(--bd,7s) ease-in-out infinite; animation-delay:var(--ad,0s); }
-  .obj svg{ display:block; width:100%; height:auto; overflow:visible }
-  .obj:hover .in, .obj:focus-visible .in{ transform:translateY(-10px) scale(1.07); filter:drop-shadow(0 26px 30px rgba(14,28,54,.26)); animation-play-state:paused }
-  .obj:hover, .obj:focus-visible{ z-index:8 }
-  .obj:focus{ outline:none }
-  .obj:focus-visible .in{ outline:2.5px dashed var(--navy); outline-offset:8px; border-radius:6px }
-  @keyframes bob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-7px) } }
+  .label{ color:var(--dim); margin:30px 0 12px; }
+  .label:first-child{ margin-top:0; }
 
-  /* object label chip */
-  .obj .tag{ position:absolute; left:50%; top:calc(100% + 10px); transform:translate(-50%,6px);
-    font-family:var(--mono); font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap;
-    background:var(--navy); color:var(--ivory); padding:5px 10px; border-radius:7px;
-    opacity:0; pointer-events:none; transition:opacity .22s var(--ease), transform .22s var(--ease); }
-  .obj .tag::before{ content:""; position:absolute; left:50%; top:-5px; width:9px; height:9px; background:var(--navy); transform:translateX(-50%) rotate(45deg) }
-  .obj:hover .tag, .obj:focus-visible .tag{ opacity:1; transform:translate(-50%,0) }
+  /* lists */
+  ul.wins{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  ul.wins li{ position:relative; padding-left:20px; }
+  ul.wins li::before{ content:"•"; position:absolute; left:4px; color:var(--faint); }
 
-  /* entrance */
-  .obj{ opacity:0 }
-  .stage.lit .obj{ opacity:1; transition:transform .5s var(--ease), opacity .7s ease }
+  .made{ display:flex; flex-direction:column; gap:10px; }
 
-  /* little hint */
-  .hint{ position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:4;
-    font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; color:var(--navy-45); text-align:center; pointer-events:none;
-    transition:opacity .5s }
-  .hint .pin{ color:var(--navy) }
+  /* inline logos */
+  .logo{ height:15px; width:auto; vertical-align:-0.18em; margin:0 1px; border-radius:3px; }
 
-  /* ---------- detail panel ---------- */
-  .scrim{ position:fixed; inset:0; z-index:40; background:rgba(14,28,54,.28); backdrop-filter:blur(3px);
-    opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s }
-  .scrim.on{ opacity:1; visibility:visible }
-  .panel{ position:fixed; z-index:41; top:0; right:0; height:100%; width:min(440px,92vw);
-    background:var(--peach); border-left:1.5px solid var(--navy); color:var(--navy);
-    transform:translateX(102%); transition:transform .5s var(--ease); display:flex; flex-direction:column; padding:40px 38px }
-  .panel.on{ transform:none }
-  .panel .no{ font-family:var(--mono); font-size:.72rem; color:var(--navy-45); letter-spacing:.14em }
-  .panel .eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; margin:34px 0 14px; display:inline-flex; align-items:center; gap:10px }
-  .panel .eyebrow::before{ content:""; width:22px; height:22px; border-radius:6px; background:var(--chip,var(--peri)); border:1.5px solid var(--navy) }
-  .panel h2{ font-family:var(--disp); font-weight:400; font-size:clamp(2.6rem,7vw,3.6rem); line-height:.98; letter-spacing:-.01em; margin-bottom:20px }
-  .panel h2 em{ font-style:italic }
-  .panel p{ font-size:1.12rem; line-height:1.55; color:var(--navy-70); max-width:34ch }
-  .panel .art{ margin-top:auto; width:160px; align-self:flex-start; filter:drop-shadow(0 14px 20px rgba(14,28,54,.18)) }
-  .panel .cta{ display:inline-flex; align-items:center; gap:8px; margin-top:26px; font-family:var(--mono); font-size:.78rem;
-    color:var(--navy); text-decoration:none; border-bottom:2px solid var(--navy); padding-bottom:3px; width:fit-content; transition:gap .2s }
-  .panel .cta:hover{ gap:14px }
-  .panel .close{ position:absolute; top:26px; right:28px; width:38px; height:38px; border-radius:50%;
-    border:1.5px solid var(--navy); background:none; color:var(--navy); cursor:pointer; font-size:1rem; display:grid; place-items:center;
-    transition:background .2s, transform .3s var(--ease) }
-  .panel .close:hover{ background:var(--navy); color:var(--peach); transform:rotate(90deg) }
+  /* experience */
+  .exp{ display:flex; flex-direction:column; gap:18px; }
+  .exp-row{ display:flex; gap:12px; align-items:flex-start; }
+  .exp-logo{ height:22px; width:22px; border-radius:5px; object-fit:cover; flex:0 0 auto; margin-top:1px; }
+  .exp-main{ flex:1; min-width:0; }
+  .exp-top{ display:flex; justify-content:space-between; gap:14px; align-items:baseline; }
+  .co{ color:var(--bright); font-weight:500; }
+  .role{ color:var(--text); font-size:14px; white-space:nowrap; }
+  .detail{ margin-top:6px; font-size:13.5px; color:var(--text); line-height:1.55; }
 
-  /* custom cursor dot */
-  #cur{ position:fixed; z-index:50; top:0; left:0; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%;
-    background:var(--navy); pointer-events:none; transition:width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s, opacity .25s; }
-  #cur.ring{ width:46px; height:46px; margin:-23px 0 0 -23px; background:transparent; border:1.5px solid var(--navy) }
-  @media (pointer:coarse){ #cur{ display:none } }
+  /* beyond */
+  .interests{ color:var(--text); line-height:1.9; }
+  .soon{ margin-top:26px; color:var(--faint); font-style:italic; }
 
-  /* ========== MOBILE: re-composed, not shrunk ========== */
-  @media (max-width:760px){
-    .stage{ height:auto; min-height:0; padding:120px 18px 60px; overflow:visible }
-    .identity{ position:static; transform:none; width:auto; margin:0 auto 10px; }
-    .identity .hi{ font-size:clamp(3rem,16vw,4.4rem) }
-    .obj{ position:relative; left:auto!important; top:auto!important; width:auto!important;
-      transform:none!important; display:flex; flex-direction:column; align-items:center; z-index:1 }
-    .obj .in{ animation:none; width:38vw; max-width:170px }
-    .obj .tag{ position:static; transform:none; opacity:1; margin-top:12px; background:transparent; color:var(--navy); border:1.5px solid var(--navy-18); border-radius:999px }
-    .obj .tag::before{ display:none }
-    .obj:hover .in, .obj:focus-visible .in{ transform:scale(1.04) }
-    .grid{ display:grid; grid-template-columns:1fr 1fr; gap:38px 14px; margin-top:34px; place-items:center }
-    .corner.l{ display:none }
-    .hint{ position:static; transform:none; margin:34px auto 0 }
-    .panel{ width:100%; border-left:none; border-top:1.5px solid var(--navy); top:auto; bottom:0; height:auto; max-height:86vh;
-      transform:translateY(102%); border-radius:22px 22px 0 0 }
-    .panel.on{ transform:none }
-    .panel .art{ width:120px }
-  }
-  @media (min-width:761px){ .grid{ display:contents } }
+  .footer{ margin-top:48px; text-align:center; color:var(--faint); font-size:12px; }
 
-  @media (prefers-reduced-motion:reduce){
-    .obj .in{ animation:none } *{ transition-duration:.001s!important }
-    .identity .hi .nm::after{ --uw:1 }
+  @media (max-width:420px){
+    .exp-top{ flex-direction:column; gap:2px; }
+    .role{ white-space:normal; }
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="dots"></span></div>
-<div class="grain"></div>
+  <h1 class="name">Anirudh Naveen</h1>
 
-<div class="corner l">Anirudh Naveen — '26</div>
-<nav class="corner r">
-  <a href="https://github.com/aninav" target="_blank" rel="noopener">GitHub ↗</a>
-  <a href="#" id="worklink">The work</a>
-</nav>
+  <nav class="links">
+    <a href="https://github.com/aninav" target="_blank" rel="noopener">github</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
+    <a href="mailto:anirudhnaveen9@gmail.com">email</a>
+  </nav>
 
-<main class="stage" id="stage">
-  <div class="identity" id="identity">
-    <div class="hi">hi, i'm <span class="nm">Anirudh</span></div>
-    <p class="sub">a builder &amp; quant researcher — <b>and nine other things</b></p>
+  <div class="tabs">
+    <button class="tab active" data-tab="work"><span class="dot"></span>work</button>
+    <button class="tab" data-tab="beyond"><span class="dot"></span>beyond</button>
   </div>
 
-  <div class="grid" id="grid"><!-- objects injected here --></div>
+  <p class="intro">aspiring cs c/o '31. i see myself as an ambitious and innovative visionary.</p>
 
-  <p class="hint"><span class="pin">hover a thing</span> &nbsp;·&nbsp; click to open it</p>
-</main>
+  <!-- WORK -->
+  <section data-panel="work">
+    <p class="label">wins:</p>
+    <ul class="wins">
+      <li>led lunar rover design @ <img class="logo" src="logos/nasa.png" alt="NASA" onerror="this.remove()"></li>
+      <li>published a markets paper under prev. brown &amp; harvard faculty
+        <img class="logo" src="logos/brown.png" alt="Brown" onerror="this.remove()">
+        <img class="logo" src="logos/harvard.png" alt="Harvard" onerror="this.remove()"></li>
+      <li>national merit semifinalist</li>
+      <li>built alphaforge terminal</li>
+    </ul>
 
-<!-- detail panel -->
-<div class="scrim" id="scrim"></div>
-<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-  <button class="close" id="panelClose" aria-label="Close">✕</button>
-  <span class="no" id="panelNo">01 / 10</span>
-  <span class="eyebrow" id="panelEye"></span>
-  <h2 id="panelTitle"></h2>
-  <p id="panelDesc"></p>
-  <a class="cta" id="panelCta" href="#" target="_blank" rel="noopener" style="display:none">explore ↗</a>
-  <div class="art" id="panelArt" aria-hidden="true"></div>
-</aside>
+    <p class="label">experience</p>
+    <div class="exp">
+      <div class="exp-row">
+        <img class="exp-logo" src="logos/dallas.png" alt="" onerror="this.style.visibility='hidden'">
+        <div class="exp-main">
+          <div class="exp-top"><span class="co">Ascend Institute</span><span class="role">CRM &amp; Data Intern</span></div>
+          <div class="detail">built a salesforce framework designed to serve campus-wide — 130k+ students: a web-to-case lead pipeline, and a model separating employer-verified from self-reported placements.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <img class="exp-logo" src="logos/heal.png" alt="" onerror="this.style.visibility='hidden'">
+        <div class="exp-main"><div class="exp-top"><span class="co">The HEAL Project</span><span class="role">CTO</span></div></div>
+      </div>
+      <div class="exp-row">
+        <img class="exp-logo" src="logos/mines.png" alt="" onerror="this.style.visibility='hidden'">
+        <div class="exp-main"><div class="exp-top"><span class="co">Colorado School of Mines</span><span class="role">AI Developer · Mathify</span></div></div>
+      </div>
+      <div class="exp-row">
+        <img class="exp-logo" src="logos/alphaforge.png" alt="" onerror="this.style.visibility='hidden'">
+        <div class="exp-main"><div class="exp-top"><span class="co">AlphaForge Terminal</span><span class="role">Founder &amp; Sole Dev</span></div></div>
+      </div>
+    </div>
 
-<div id="cur"></div>
+    <p class="label">stuff i&rsquo;ve made:</p>
+    <div class="made">
+      <div>AlphaForge Terminal — quant research platform</div>
+      <div>Vectorizer — a robot that draws your photos</div>
+      <div>Mathify — an AI math tutor</div>
+      <div>Bulletproof — interview-prep chrome extension</div>
+    </div>
+  </section>
 
-<!-- ===================== OBJECT ART (SVG symbols) ===================== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- BEYOND -->
+  <section data-panel="beyond" hidden>
+    <p class="label">other things i&rsquo;m into:</p>
+    <p class="interests">chess · cologne · engineering · poetry · sports photography · drawing · video games · tennis · the gym · food</p>
+    <p class="soon">more here soon — your mindset stuff goes in this tab.</p>
+  </section>
 
-<!-- camera -->
-<symbol id="art-photo" viewBox="0 0 120 100">
-  <rect x="8" y="26" width="104" height="66" rx="12" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
-  <path d="M40 26l7-11h26l7 11" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="60" cy="60" r="21" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
-  <circle cx="60" cy="60" r="12" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-  <circle cx="55" cy="55" r="3.5" fill="#F9FBF2"/>
-  <rect x="88" y="34" width="12" height="7" rx="2" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.5"/>
-  <circle cx="24" cy="38" r="2.6" fill="#0E1C36"/>
-</symbol>
+  <p class="footer">that&rsquo;s about it.</p>
 
-<!-- chess knight -->
-<symbol id="art-chess" viewBox="0 0 90 110">
-  <rect x="16" y="92" width="58" height="12" rx="3" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="22" y="82" width="46" height="12" rx="3" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-  <path d="M34 82c-2-16-12-16-14-30-3-18 10-26 20-30 1 6-3 8-2 12 3 4 10 2 16 7 10 8 12 22 12 41z"
-        fill="#0E1C36" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="35" cy="34" r="3" fill="#F9FBF2"/>
-  <path d="M26 44c6 1 9-2 11-6" fill="none" stroke="#F9FBF2" stroke-width="2.4" stroke-linecap="round"/>
-</symbol>
-
-<!-- cologne bottle -->
-<symbol id="art-cologne" viewBox="0 0 80 112">
-  <rect x="33" y="6" width="14" height="12" rx="2" fill="#0E1C36"/>
-  <rect x="29" y="16" width="22" height="12" rx="3" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="16" y="28" width="48" height="76" rx="12" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="24" y="52" width="32" height="40" rx="7" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.5"/>
-  <path d="M30 62h20M30 72h14" stroke="#0E1C36" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M40 32v14" stroke="#0E1C36" stroke-width="2.4" stroke-linecap="round"/>
-  <circle cx="56" cy="40" r="3.4" fill="#F9FBF2" stroke="#0E1C36" stroke-width="2"/>
-</symbol>
-
-<!-- engineering & building: gear + bracket -->
-<symbol id="art-build" viewBox="0 0 108 104">
-  <g transform="translate(40 44)">
-    <path d="M0-30 6-27 10-30 15-25 12-19 16-15 22-16 24-9 18-6 18 0 24 3 22 10 16 9 12 15 15 20 10 25 4 22-2 25-7 20-11 15-7 10-13 9-15 3-9 0-15-6-13-12-7-16-11-20-7-25-1-22 4-25 10-20z"
-          transform="rotate(0)" fill="#F39237" display="none"/>
-    <g fill="#AFCBFF" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round">
-      <path d="M-4-34h8l2 7 7 2 5-5 6 6-5 5 2 7 7 2v8l-7 2-2 7 5 5-6 6-5-5-7 2-2 7h-8l-2-7-7-2-5 5-6-6 5-5-2-7-7-2v-8l7-2 2-7-5-5 6-6 5 5 7-2z"/>
-    </g>
-    <circle r="11" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
-    <circle r="4" fill="#0E1C36"/>
-  </g>
-  <g transform="translate(74 70)">
-    <rect x="-8" y="-8" width="30" height="12" rx="3" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-    <rect x="-8" y="4" width="12" height="26" rx="3" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-    <circle cx="16" cy="-2" r="2.6" fill="#0E1C36"/><circle cx="-2" cy="24" r="2.6" fill="#0E1C36"/>
-  </g>
-</symbol>
-
-<!-- poetry: open notebook -->
-<symbol id="art-poetry" viewBox="0 0 120 92">
-  <path d="M60 18C44 8 22 8 10 14v66c12-6 34-6 50 4z" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M60 18C76 8 98 8 110 14v66c-12-6-34-6-50 4z" fill="#FFEDE1" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M60 18v70" stroke="#0E1C36" stroke-width="3"/>
-  <path d="M20 30c8 0 16 1 24 5M20 42c8 0 16 1 24 5M20 54c6 0 12 1 18 4" stroke="#AFCBFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-  <path d="M100 30c-8 0-16 1-24 5M100 42c-8 0-16 1-24 5" stroke="#0E1C36" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-  <path d="M86 6l6 10-6 4-4-10z" fill="#AFCBFF" stroke="#0E1C36" stroke-width="2.5" stroke-linejoin="round"/>
-</symbol>
-
-<!-- drawing: sketchbook + pencil -->
-<symbol id="art-sketch" viewBox="0 0 110 100">
-  <rect x="12" y="14" width="74" height="78" rx="6" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="12" y="14" width="74" height="78" rx="6" fill="none" stroke="#0E1C36" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" transform="translate(4 0)" opacity=".5"/>
-  <path d="M26 70c6-26 18-34 24-20s16 6 18-6" fill="none" stroke="#AFCBFF" stroke-width="3" stroke-linecap="round"/>
-  <path d="M38 48a5 5 0 109.8 0" fill="none" stroke="#0E1C36" stroke-width="2.6" stroke-linecap="round"/>
-  <g transform="rotate(42 86 66)">
-    <rect x="80" y="20" width="12" height="52" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.6"/>
-    <path d="M80 72h12l-6 12z" fill="#0E1C36"/>
-    <rect x="80" y="12" width="12" height="9" fill="#AFCBFF" stroke="#0E1C36" stroke-width="2.6"/>
-  </g>
-</symbol>
-
-<!-- video games: handheld console -->
-<symbol id="art-games" viewBox="0 0 86 110">
-  <rect x="8" y="6" width="70" height="98" rx="14" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="18" y="16" width="50" height="40" rx="5" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="30" y="28" width="10" height="10" fill="#0E1C36"/><rect x="40" y="36" width="10" height="10" fill="#0E1C36"/>
-  <path d="M22 74h16M30 66v16" stroke="#0E1C36" stroke-width="3.4" stroke-linecap="round"/>
-  <circle cx="56" cy="72" r="5" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.6"/>
-  <circle cx="66" cy="82" r="5" fill="#F9FBF2" stroke="#0E1C36" stroke-width="2.6"/>
-  <rect x="26" y="92" width="34" height="6" rx="3" fill="#0E1C36"/>
-</symbol>
-
-<!-- gym: dumbbell -->
-<symbol id="art-gym" viewBox="0 0 120 70">
-  <rect x="40" y="30" width="40" height="10" rx="3" fill="#0E1C36"/>
-  <rect x="20" y="14" width="16" height="42" rx="4" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="8" y="20" width="14" height="30" rx="4" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="84" y="14" width="16" height="42" rx="4" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
-  <rect x="98" y="20" width="14" height="30" rx="4" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
-  <path d="M46 30c4-2 24-2 28 0" stroke="#F9FBF2" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
-</symbol>
-
-<!-- food: plate -->
-<symbol id="art-food" viewBox="0 0 110 96">
-  <ellipse cx="55" cy="60" rx="50" ry="30" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
-  <ellipse cx="55" cy="58" rx="34" ry="19" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.5"/>
-  <path d="M38 56c0-9 8-16 17-16s17 7 17 16" fill="#AFCBFF" stroke="#0E1C36" stroke-width="2.6"/>
-  <path d="M46 40c0-5 4-7 9-7s9 2 9 7" fill="#D7F9FF" stroke="#0E1C36" stroke-width="2.6"/>
-  <path d="M30 26c-3 6 1 10 0 14M40 20c-3 6 1 10 0 14" stroke="#0E1C36" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-  <circle cx="52" cy="54" r="2.4" fill="#0E1C36"/><circle cx="62" cy="50" r="2.4" fill="#0E1C36"/>
-</symbol>
-
-<!-- work: laptop w/ chart -->
-<symbol id="art-work" viewBox="0 0 120 92">
-  <rect x="18" y="10" width="84" height="58" rx="6" fill="#0E1C36"/>
-  <rect x="24" y="16" width="72" height="46" rx="3" fill="#D7F9FF"/>
-  <path d="M30 52l12-4 10-12 10 4 12-16 12-6" fill="none" stroke="#0E1C36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="86" cy="18" r="3.4" fill="#AFCBFF"/>
-  <path d="M30 56h56" stroke="#AFCBFF" stroke-width="2" opacity=".6"/>
-  <path d="M8 68h104l-6 14a4 4 0 01-4 3H18a4 4 0 01-4-3z" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="50" y="68" width="20" height="4" rx="2" fill="#0E1C36"/>
-</symbol>
-
-</defs></svg>
+</div>
 
 <script>
-/* ---------------- interest data ---------------- */
-const INTERESTS = [
-  {id:"work",    art:"art-work",    name:"The work",      eyebrow:"Tech · research · finance", chip:"#AFCBFF",
-   desc:"AlphaForge Terminal, an econometrics paper, and a robot that draws — the projects and markets side of me.",
-   href:"https://github.com/aninav", cta:"see the work ↗",
-   pos:[62,20,4,186,2.4], m:1},
-  {id:"photo",   art:"art-photo",   name:"Photography",   eyebrow:"Sports, in frames", chip:"#AFCBFF",
-   desc:"Sports photography — freezing the half-second on the court that nobody else managed to catch.",
-   pos:[15,19,-9,150,3.0], m:2},
-  {id:"cologne", art:"art-cologne", name:"Cologne",       eyebrow:"Composed by the note", chip:"#D7F9FF",
-   desc:"A quiet obsession with how a thing is built from parts you can't see — top notes, heart, base.",
-   pos:[85,24,8,96,3.4], m:3},
-  {id:"chess",   art:"art-chess",   name:"Chess",         eyebrow:"The long game", chip:"#0E1C36",
-   desc:"Openings I over-prepare, endgames I under-respect, and the long middlegame in between.",
-   pos:[9,50,-6,104,2.6], m:4},
-  {id:"gym",     art:"art-gym",     name:"The gym",       eyebrow:"Progressive overload", chip:"#AFCBFF",
-   desc:"Progressive overload — a principle I try to apply to roughly everything, not only the barbell.",
-   pos:[90,54,10,132,2.8], m:5},
-  {id:"sketch",  art:"art-sketch",  name:"Drawing",       eyebrow:"Thinking in pencil", chip:"#FFEDE1",
-   desc:"Drawing to think. A pencil is still the fastest prototyping tool I own.",
-   pos:[20,80,6,132,3.2], m:6},
-  {id:"poetry",  art:"art-poetry",  name:"Poetry",        eyebrow:"Lines, occasionally", chip:"#FFEDE1",
-   desc:"Now and then I write things down. It's where a lot of the ideas start before they ever become code.",
-   pos:[40,84,-5,138,2.2], m:7},
-  {id:"games",   art:"art-games",   name:"Video games",   eyebrow:"Systems you play", chip:"#AFCBFF",
-   desc:"Games are just systems you learn by playing. Half of what I know about design I learned losing.",
-   pos:[60,82,7,92,3.0], m:8},
-  {id:"build",   art:"art-build",   name:"Engineering",   eyebrow:"Building things", chip:"#D7F9FF",
-   desc:"Taking things apart and shipping them back better. Most of what I make starts as a problem I couldn't buy my way out of.",
-   pos:[30,56,-4,120,3.6], m:9},
-  {id:"food",    art:"art-food",    name:"Food",          eyebrow:"Strong opinions", chip:"#FFEDE1",
-   desc:"Loosely cooked, strongly held. The one hobby that forgives you immediately.",
-   pos:[82,80,-8,128,2.6], m:10},
-];
-
-(function(){
-  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const coarse = matchMedia("(pointer:coarse)").matches;
-  const grid = document.getElementById("grid");
-  const stage = document.getElementById("stage");
-
-  /* build objects */
-  INTERESTS.forEach((it,i)=>{
-    const [x,y,r,s,d]=it.pos;
-    const b=document.createElement("button");
-    b.className="obj"; b.type="button"; b.dataset.id=it.id; b.dataset.depth=d;
-    b.setAttribute("aria-label", it.name+" — "+it.eyebrow);
-    b.style.cssText=`--x:${x}%;--y:${y}%;--r:${r}deg;--s:${s}px;--bd:${6+i*0.4}s;--ad:${-i*0.6}s`;
-    b.innerHTML=`<span class="in"><svg viewBox="0 0 120 112"><use href="#${it.art}"/></svg></span><span class="tag">${it.name}</span>`;
-    // fit viewBox to each symbol: use the symbol's own viewBox by referencing it directly
-    b.querySelector("svg").setAttribute("viewBox", document.getElementById(it.art).getAttribute("viewBox"));
-    grid.appendChild(b);
-  });
-
-  /* entrance */
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    stage.classList.add("lit");
-    document.getElementById("identity").classList.add("in");
-  }));
-
-  /* parallax (desktop only) */
-  const objs=[...document.querySelectorAll(".obj")];
-  if(!reduce && !coarse){
-    let tx=0,ty=0,cx=0,cy=0;
-    addEventListener("pointermove",e=>{ tx=(e.clientX/innerWidth-.5); ty=(e.clientY/innerHeight-.5); },{passive:true});
-    (function loop(){
-      cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
-      objs.forEach(o=>{ const d=parseFloat(o.dataset.depth); o.style.setProperty("--px",(cx*d*10).toFixed(2)+"px"); o.style.setProperty("--py",(cy*d*10).toFixed(2)+"px"); });
-      requestAnimationFrame(loop);
-    })();
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('[data-panel]');
+  function show(name){
+    panels.forEach(p => p.hidden = (p.dataset.panel !== name));
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   }
-
-  /* custom cursor */
-  const cur=document.getElementById("cur");
-  if(cur && !coarse){
-    addEventListener("pointermove",e=>{ cur.style.left=e.clientX+"px"; cur.style.top=e.clientY+"px"; },{passive:true});
-    objs.forEach(o=>{ o.addEventListener("pointerenter",()=>cur.classList.add("ring")); o.addEventListener("pointerleave",()=>cur.classList.remove("ring")); });
-  }
-
-  /* detail panel */
-  const scrim=document.getElementById("scrim"), panel=document.getElementById("panel");
-  const elNo=document.getElementById("panelNo"), elEye=document.getElementById("panelEye"),
-        elTitle=document.getElementById("panelTitle"), elDesc=document.getElementById("panelDesc"),
-        elCta=document.getElementById("panelCta"), elArt=document.getElementById("panelArt");
-  let lastFocus=null;
-
-  function open(id){
-    const it=INTERESTS.find(x=>x.id===id); if(!it) return;
-    lastFocus=document.activeElement;
-    elNo.textContent=String(it.m).padStart(2,"0")+" / 10";
-    elEye.textContent=it.eyebrow; panel.style.setProperty("--chip",it.chip);
-    elTitle.textContent=it.name; elDesc.textContent=it.desc;
-    elArt.innerHTML=`<svg viewBox="${document.getElementById(it.art).getAttribute('viewBox')}"><use href="#${it.art}"/></svg>`;
-    elArt.querySelector("svg").style.width="100%";
-    if(it.href){ elCta.style.display="inline-flex"; elCta.href=it.href; elCta.textContent=it.cta||"explore ↗"; }
-    else elCta.style.display="none";
-    scrim.classList.add("on"); panel.classList.add("on");
-    document.getElementById("panelClose").focus();
-    document.body.style.overflow="hidden";
-  }
-  function close(){
-    scrim.classList.remove("on"); panel.classList.remove("on");
-    document.body.style.overflow="";
-    if(lastFocus) lastFocus.focus();
-  }
-  objs.forEach(o=>o.addEventListener("click",()=>open(o.dataset.id)));
-  scrim.addEventListener("click",close);
-  document.getElementById("panelClose").addEventListener("click",close);
-  addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-  document.getElementById("worklink").addEventListener("click",e=>{ e.preventDefault(); open("work"); });
-})();
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
 </script>
 </body>
 </html>
