@@ -4,653 +4,439 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Anirudh Naveen</title>
-<meta name="description" content="Anirudh Naveen — a personal universe. Chess, cologne, engineering, poetry, photography, sketching, games, the gym, food, and the work. Poke around." />
+<meta name="description" content="Anirudh Naveen — a desk of things I love. Chess, cologne, engineering, poetry, sports photography, drawing, games, the gym, food, and the work. Have a poke around." />
 <meta name="author" content="Anirudh Naveen" />
-<meta name="theme-color" content="#0b0a0d" />
+<meta name="theme-color" content="#FFEDE1" />
 <meta property="og:title" content="Anirudh Naveen" />
-<meta property="og:description" content="A personal universe — the objects are the navigation. Poke around." />
+<meta property="og:description" content="A desk of things I love — the objects are the navigation. Have a poke around." />
 <meta property="og:type" content="website" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
 <style>
   :root{
-    --porcelain:#FBFEF9; --ink:#191923; --teal:#0E79B2; --rose:#BF1363; --carrot:#F39237;
-    --void-0:#141017; --void-1:#0b0a0d; --text:#FBFEF9; --dim:#b7b2bd; --faint:#6d6872;
-    --ease:cubic-bezier(.2,.7,.2,1);
-    --sans:"Space Grotesk",system-ui,sans-serif;
+    --peach:#FFEDE1; --ivory:#F9FBF2; --cyan:#D7F9FF; --peri:#AFCBFF; --navy:#0E1C36;
+    --navy-70:rgba(14,28,54,.7); --navy-45:rgba(14,28,54,.45); --navy-18:rgba(14,28,54,.18); --navy-10:rgba(14,28,54,.09);
+    --ease:cubic-bezier(.2,.75,.25,1);
+    --disp:"Instrument Serif",Georgia,serif;
     --hand:"Caveat",cursive;
-    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --body:"Newsreader",Georgia,serif;
+    --mono:"Space Mono",ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  ::selection{background:var(--carrot);color:#1a1205}
+  html{ -webkit-text-size-adjust:100% }
   body{
-    background:var(--void-1); color:var(--text); font-family:var(--sans);
-    overflow:hidden; -webkit-font-smoothing:antialiased;
-    overscroll-behavior:none;
+    min-height:100vh; color:var(--navy); font-family:var(--body);
+    background:var(--ivory); overflow-x:hidden; -webkit-font-smoothing:antialiased;
   }
+  ::selection{ background:var(--peri); color:var(--navy) }
+  a{ color:inherit }
 
-  /* warm-lit void backdrop */
-  #stage{position:fixed; inset:0; overflow:hidden;
+  /* ---------- layered pastel backdrop ---------- */
+  .bg{ position:fixed; inset:0; z-index:-2; overflow:hidden;
     background:
-      radial-gradient(60% 55% at 52% 42%, rgba(243,146,55,.18), rgba(191,19,99,.06) 42%, rgba(11,10,13,0) 72%),
-      radial-gradient(120% 120% at 50% 120%, rgba(14,121,178,.14), rgba(11,10,13,0) 60%),
-      radial-gradient(100% 100% at 50% 50%, #17121b 0%, #0b0a0d 70%, #070608 100%);
+      radial-gradient(130% 90% at 18% 6%, var(--peach) 0%, rgba(255,237,225,0) 46%),
+      radial-gradient(120% 90% at 92% 96%, var(--cyan) 0%, rgba(215,249,255,0) 50%),
+      var(--ivory);
   }
-  #scene{position:absolute; inset:0; display:block}
-  canvas{display:block; touch-action:none}
+  .bg .blob{ position:absolute; border-radius:50%; filter:blur(10px); opacity:.55 }
+  .bg .b1{ width:46vw; height:46vw; left:-12vw; bottom:-16vw; background:radial-gradient(circle at 40% 40%, var(--peri), rgba(175,203,255,0) 70%) }
+  .bg .b2{ width:38vw; height:38vw; right:-10vw; top:-12vw; background:radial-gradient(circle at 50% 50%, var(--peach), rgba(255,237,225,0) 70%) }
+  /* faint dotted paper grid */
+  .bg .dots{ position:absolute; inset:0; opacity:.5;
+    background-image:radial-gradient(var(--navy-10) 1px, transparent 1.4px);
+    background-size:30px 30px; mask-image:radial-gradient(90% 80% at 50% 45%, #000 20%, transparent 80%);
+    -webkit-mask-image:radial-gradient(90% 80% at 50% 45%, #000 20%, transparent 80%); }
+  .grain{ position:fixed; inset:-50%; z-index:-1; pointer-events:none; opacity:.035; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
 
-  /* vignette + grain overlays */
-  .vignette{position:fixed; inset:0; pointer-events:none; z-index:5;
-    background:radial-gradient(130% 110% at 50% 44%, transparent 52%, rgba(0,0,0,.42) 100%);}
-  .grain{position:fixed; inset:-50%; pointer-events:none; z-index:6; opacity:.05; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    animation:grain 7s steps(6) infinite;}
-  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-3%,2%)}80%{transform:translate(2%,3%)}100%{transform:translate(0,0)}}
+  /* ---------- top corners (minimal, not a navbar) ---------- */
+  .corner{ position:fixed; top:26px; z-index:30; font-family:var(--mono); font-size:.72rem; letter-spacing:.02em; color:var(--navy-70) }
+  .corner.l{ left:30px }
+  .corner.r{ right:30px; display:flex; gap:18px }
+  .corner a{ text-decoration:none; color:var(--navy-70); position:relative }
+  .corner a:hover{ color:var(--navy) }
+  .corner.r a::after{ content:""; position:absolute; left:0; right:0; bottom:-3px; height:1.5px; background:var(--navy); transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease) }
+  .corner.r a:hover::after{ transform:scaleX(1) }
 
-  /* identity */
-  .identity{position:fixed; top:28px; left:30px; z-index:10; pointer-events:none}
-  .identity h1{font-weight:600; font-size:1.06rem; letter-spacing:.01em; line-height:1}
-  .identity .meta{font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin-top:9px}
-  .identity .meta b{color:var(--carrot); font-weight:500}
+  /* ---------- the stage ---------- */
+  .stage{ position:relative; width:100%; height:100svh; min-height:640px; overflow:hidden }
 
-  /* top-right tiny nav */
-  .corner{position:fixed; top:28px; right:30px; z-index:10; display:flex; gap:18px;
-    font-family:var(--mono); font-size:.72rem; color:var(--dim)}
-  .corner a{color:var(--dim); text-decoration:none; transition:color .2s}
-  .corner a:hover{color:var(--carrot)}
+  /* handwritten identity — the focal point */
+  .identity{ position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); z-index:4; text-align:center; pointer-events:none; width:min(560px,86vw) }
+  .identity .hi{ font-family:var(--hand); font-weight:700; color:var(--navy);
+    font-size:clamp(3.2rem,9vw,6.4rem); line-height:.86; letter-spacing:-.01em; }
+  .identity .hi .nm{ position:relative; white-space:nowrap }
+  .identity .hi .nm::after{ content:""; position:absolute; left:-2%; right:-2%; bottom:.08em; height:.14em; border-radius:4px;
+    background:var(--peri); z-index:-1; transform:scaleX(var(--uw,0)); transform-origin:left; transition:transform 1s var(--ease) .5s }
+  .identity.in .hi .nm::after{ --uw:1 }
+  .identity .sub{ font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--navy-45); margin-top:22px }
+  .identity .sub b{ color:var(--navy); font-weight:400; border-bottom:1.5px solid var(--peri); padding-bottom:1px }
 
-  /* bottom hint */
-  .hint{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:10;
-    font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; color:var(--faint);
-    text-align:center; transition:opacity .6s; pointer-events:none}
-  .hint .k{color:var(--dim)}
-
-  /* intro line (fades) */
-  .intro{position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:9;
-    font-family:var(--hand); font-size:clamp(1.6rem,5vw,2.4rem); color:var(--porcelain);
-    text-align:center; pointer-events:none; opacity:0; transition:opacity 1.1s ease}
-  .intro.show{opacity:.96}
-  .intro small{display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
-    color:var(--faint); margin-top:14px; text-transform:uppercase}
-
-  /* floating hover label */
-  #label{position:fixed; z-index:11; pointer-events:none; transform:translate(-50%,-140%);
-    font-family:var(--hand); font-size:1.5rem; color:var(--porcelain); white-space:nowrap;
-    opacity:0; transition:opacity .18s ease; text-shadow:0 2px 12px rgba(0,0,0,.6)}
-  #label::after{content:""; position:absolute; left:50%; bottom:-10px; width:1px; height:10px;
-    background:linear-gradient(var(--porcelain),transparent); transform:translateX(-50%); opacity:.5}
-  #label.on{opacity:1}
-
-  /* focus card */
-  #card{position:fixed; z-index:14; left:50%; bottom:90px; transform:translate(-50%,16px);
-    width:min(440px,calc(100vw - 44px)); background:rgba(20,16,22,.72); backdrop-filter:blur(16px) saturate(140%);
-    border:1px solid rgba(251,254,249,.14); border-radius:18px; padding:24px 26px;
-    opacity:0; visibility:hidden; transition:opacity .4s var(--ease), transform .4s var(--ease);
-    box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
-  #card.on{opacity:1; visibility:visible; transform:translate(-50%,0)}
-  #card .eyebrow{font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px}
-  #card h2{font-family:var(--hand); font-weight:700; font-size:2rem; line-height:1; margin-bottom:12px}
-  #card p{color:var(--dim); font-size:1.01rem; line-height:1.55}
-  #card .more{display:inline-flex; align-items:center; gap:7px; margin-top:16px; font-family:var(--mono);
-    font-size:.74rem; color:var(--porcelain); text-decoration:none; border:1px solid rgba(251,254,249,.2);
-    padding:8px 14px; border-radius:999px; transition:border-color .2s, background .2s}
-  #card .more:hover{border-color:var(--carrot); background:rgba(243,146,55,.12)}
-  #card .close{position:absolute; top:14px; right:16px; width:28px; height:28px; border-radius:50%;
-    border:1px solid rgba(251,254,249,.2); background:none; color:var(--dim); cursor:pointer; font-size:.9rem; line-height:1;
-    display:grid; place-items:center; transition:color .2s, border-color .2s}
-  #card .close:hover{color:var(--porcelain); border-color:var(--porcelain)}
-
-  /* custom cursor */
-  #cur{position:fixed; z-index:20; top:0; left:0; width:30px; height:30px; margin:-15px 0 0 -15px;
-    border:1.5px solid rgba(251,254,249,.5); border-radius:50%; pointer-events:none;
-    transition:width .22s var(--ease), height .22s var(--ease), margin .22s var(--ease), background .22s, border-color .22s; mix-blend-mode:difference}
-  #cur.hot{width:52px; height:52px; margin:-26px 0 0 -26px; background:rgba(251,254,249,.1); border-color:rgba(251,254,249,.9)}
-  @media (pointer:coarse){#cur{display:none}}
-
-  /* loading */
-  #loading{position:fixed; inset:0; z-index:30; display:grid; place-items:center; background:var(--void-1);
-    transition:opacity .8s ease; }
-  #loading.gone{opacity:0; pointer-events:none}
-  #loading .l{font-family:var(--hand); font-size:2rem; color:var(--porcelain)}
-  #loading .b{width:140px; height:2px; margin-top:16px; background:rgba(251,254,249,.14); border-radius:2px; overflow:hidden}
-  #loading .b i{display:block; height:100%; width:30%; background:linear-gradient(90deg,var(--carrot),var(--rose));
-    border-radius:2px; animation:load 1.1s var(--ease) infinite}
-  @keyframes load{0%{transform:translateX(-120%)}100%{transform:translateX(460%)}}
-
-  /* a11y / no-webgl fallback */
-  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .sr a:focus{position:fixed; width:auto; height:auto; clip:auto; top:12px; left:12px; z-index:40;
-    background:#000; color:#fff; padding:8px 12px; border-radius:8px; font-family:var(--mono); font-size:.8rem}
-  #fallback{position:fixed; inset:0; z-index:25; display:none; overflow:auto; padding:72px 24px;
-    background:radial-gradient(70% 60% at 50% 30%, #17121b, #0b0a0d)}
-  #fallback.on{display:block}
-  #fallback .wrap{max-width:720px; margin:0 auto}
-  #fallback h2{font-family:var(--hand); font-size:2.6rem; margin-bottom:6px}
-  #fallback .sub{color:var(--faint); font-family:var(--mono); font-size:.78rem; margin-bottom:28px}
-  #fallback ul{list-style:none}
-  #fallback li{border-top:1px solid rgba(251,254,249,.12); padding:16px 0; display:grid; grid-template-columns:auto 1fr; gap:4px 16px}
-  #fallback .nm{font-size:1.15rem; font-weight:600}
-  #fallback .ds{grid-column:2; color:var(--dim); font-size:.98rem}
-  #fallback .ic{font-size:1.1rem}
-
-  @media (max-width:560px){
-    .identity{top:20px; left:20px} .corner{top:20px; right:20px}
-    #label{font-size:1.25rem}
+  /* object buttons */
+  .obj{
+    --px:0px; --py:0px;
+    position:absolute; left:var(--x); top:var(--y); width:var(--s); height:auto;
+    transform:translate(calc(-50% + var(--px)), calc(-50% + var(--py))) rotate(var(--r));
+    border:0; background:none; padding:0; cursor:pointer; z-index:2;
+    transition:transform .5s var(--ease);
+    -webkit-tap-highlight-color:transparent;
   }
+  .obj .in{ position:relative; display:block; transform:translateY(0) scale(1);
+    transition:transform .45s var(--ease), filter .35s var(--ease);
+    filter:drop-shadow(0 12px 16px rgba(14,28,54,.16));
+    animation:bob var(--bd,7s) ease-in-out infinite; animation-delay:var(--ad,0s); }
+  .obj svg{ display:block; width:100%; height:auto; overflow:visible }
+  .obj:hover .in, .obj:focus-visible .in{ transform:translateY(-10px) scale(1.07); filter:drop-shadow(0 26px 30px rgba(14,28,54,.26)); animation-play-state:paused }
+  .obj:hover, .obj:focus-visible{ z-index:8 }
+  .obj:focus{ outline:none }
+  .obj:focus-visible .in{ outline:2.5px dashed var(--navy); outline-offset:8px; border-radius:6px }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-7px) } }
+
+  /* object label chip */
+  .obj .tag{ position:absolute; left:50%; top:calc(100% + 10px); transform:translate(-50%,6px);
+    font-family:var(--mono); font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap;
+    background:var(--navy); color:var(--ivory); padding:5px 10px; border-radius:7px;
+    opacity:0; pointer-events:none; transition:opacity .22s var(--ease), transform .22s var(--ease); }
+  .obj .tag::before{ content:""; position:absolute; left:50%; top:-5px; width:9px; height:9px; background:var(--navy); transform:translateX(-50%) rotate(45deg) }
+  .obj:hover .tag, .obj:focus-visible .tag{ opacity:1; transform:translate(-50%,0) }
+
+  /* entrance */
+  .obj{ opacity:0 }
+  .stage.lit .obj{ opacity:1; transition:transform .5s var(--ease), opacity .7s ease }
+
+  /* little hint */
+  .hint{ position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:4;
+    font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; color:var(--navy-45); text-align:center; pointer-events:none;
+    transition:opacity .5s }
+  .hint .pin{ color:var(--navy) }
+
+  /* ---------- detail panel ---------- */
+  .scrim{ position:fixed; inset:0; z-index:40; background:rgba(14,28,54,.28); backdrop-filter:blur(3px);
+    opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s }
+  .scrim.on{ opacity:1; visibility:visible }
+  .panel{ position:fixed; z-index:41; top:0; right:0; height:100%; width:min(440px,92vw);
+    background:var(--peach); border-left:1.5px solid var(--navy); color:var(--navy);
+    transform:translateX(102%); transition:transform .5s var(--ease); display:flex; flex-direction:column; padding:40px 38px }
+  .panel.on{ transform:none }
+  .panel .no{ font-family:var(--mono); font-size:.72rem; color:var(--navy-45); letter-spacing:.14em }
+  .panel .eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; margin:34px 0 14px; display:inline-flex; align-items:center; gap:10px }
+  .panel .eyebrow::before{ content:""; width:22px; height:22px; border-radius:6px; background:var(--chip,var(--peri)); border:1.5px solid var(--navy) }
+  .panel h2{ font-family:var(--disp); font-weight:400; font-size:clamp(2.6rem,7vw,3.6rem); line-height:.98; letter-spacing:-.01em; margin-bottom:20px }
+  .panel h2 em{ font-style:italic }
+  .panel p{ font-size:1.12rem; line-height:1.55; color:var(--navy-70); max-width:34ch }
+  .panel .art{ margin-top:auto; width:160px; align-self:flex-start; filter:drop-shadow(0 14px 20px rgba(14,28,54,.18)) }
+  .panel .cta{ display:inline-flex; align-items:center; gap:8px; margin-top:26px; font-family:var(--mono); font-size:.78rem;
+    color:var(--navy); text-decoration:none; border-bottom:2px solid var(--navy); padding-bottom:3px; width:fit-content; transition:gap .2s }
+  .panel .cta:hover{ gap:14px }
+  .panel .close{ position:absolute; top:26px; right:28px; width:38px; height:38px; border-radius:50%;
+    border:1.5px solid var(--navy); background:none; color:var(--navy); cursor:pointer; font-size:1rem; display:grid; place-items:center;
+    transition:background .2s, transform .3s var(--ease) }
+  .panel .close:hover{ background:var(--navy); color:var(--peach); transform:rotate(90deg) }
+
+  /* custom cursor dot */
+  #cur{ position:fixed; z-index:50; top:0; left:0; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%;
+    background:var(--navy); pointer-events:none; transition:width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s, opacity .25s; }
+  #cur.ring{ width:46px; height:46px; margin:-23px 0 0 -23px; background:transparent; border:1.5px solid var(--navy) }
+  @media (pointer:coarse){ #cur{ display:none } }
+
+  /* ========== MOBILE: re-composed, not shrunk ========== */
+  @media (max-width:760px){
+    .stage{ height:auto; min-height:0; padding:120px 18px 60px; overflow:visible }
+    .identity{ position:static; transform:none; width:auto; margin:0 auto 10px; }
+    .identity .hi{ font-size:clamp(3rem,16vw,4.4rem) }
+    .obj{ position:relative; left:auto!important; top:auto!important; width:auto!important;
+      transform:none!important; display:flex; flex-direction:column; align-items:center; z-index:1 }
+    .obj .in{ animation:none; width:38vw; max-width:170px }
+    .obj .tag{ position:static; transform:none; opacity:1; margin-top:12px; background:transparent; color:var(--navy); border:1.5px solid var(--navy-18); border-radius:999px }
+    .obj .tag::before{ display:none }
+    .obj:hover .in, .obj:focus-visible .in{ transform:scale(1.04) }
+    .grid{ display:grid; grid-template-columns:1fr 1fr; gap:38px 14px; margin-top:34px; place-items:center }
+    .corner.l{ display:none }
+    .hint{ position:static; transform:none; margin:34px auto 0 }
+    .panel{ width:100%; border-left:none; border-top:1.5px solid var(--navy); top:auto; bottom:0; height:auto; max-height:86vh;
+      transform:translateY(102%); border-radius:22px 22px 0 0 }
+    .panel.on{ transform:none }
+    .panel .art{ width:120px }
+  }
+  @media (min-width:761px){ .grid{ display:contents } }
+
   @media (prefers-reduced-motion:reduce){
-    .grain{animation:none} #loading .b i{animation:none; width:100%}
+    .obj .in{ animation:none } *{ transition-duration:.001s!important }
+    .identity .hi .nm::after{ --uw:1 }
   }
 </style>
 </head>
 <body>
 
-<div id="stage"><canvas id="scene"></canvas></div>
-<div class="vignette"></div>
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="dots"></span></div>
 <div class="grain"></div>
 
-<header class="identity">
-  <h1>Anirudh Naveen</h1>
-  <p class="meta">Builder · Quant · <b>and nine other things</b></p>
-</header>
-<nav class="corner">
+<div class="corner l">Anirudh Naveen — '26</div>
+<nav class="corner r">
   <a href="https://github.com/aninav" target="_blank" rel="noopener">GitHub ↗</a>
   <a href="#" id="worklink">The work</a>
 </nav>
 
-<div class="intro" id="intro">hi — i'm Anirudh.<small>poke around · everything here is a door</small></div>
+<main class="stage" id="stage">
+  <div class="identity" id="identity">
+    <div class="hi">hi, i'm <span class="nm">Anirudh</span></div>
+    <p class="sub">a builder &amp; quant researcher — <b>and nine other things</b></p>
+  </div>
 
-<div id="label"></div>
+  <div class="grid" id="grid"><!-- objects injected here --></div>
 
-<div id="card" role="dialog" aria-live="polite">
-  <button class="close" id="cardClose" aria-label="Close">✕</button>
-  <p class="eyebrow"></p>
-  <h2></h2>
-  <p class="desc"></p>
-  <a class="more" href="#" target="_blank" rel="noopener">explore ↗</a>
-</div>
+  <p class="hint"><span class="pin">hover a thing</span> &nbsp;·&nbsp; click to open it</p>
+</main>
+
+<!-- detail panel -->
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+  <button class="close" id="panelClose" aria-label="Close">✕</button>
+  <span class="no" id="panelNo">01 / 10</span>
+  <span class="eyebrow" id="panelEye"></span>
+  <h2 id="panelTitle"></h2>
+  <p id="panelDesc"></p>
+  <a class="cta" id="panelCta" href="#" target="_blank" rel="noopener" style="display:none">explore ↗</a>
+  <div class="art" id="panelArt" aria-hidden="true"></div>
+</aside>
 
 <div id="cur"></div>
 
-<!-- keyboard / screen-reader navigation -->
-<nav class="sr" aria-label="Interests">
-  <a href="#fallback-list">Skip to a text list of interests</a>
-</nav>
+<!-- ===================== OBJECT ART (SVG symbols) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 
-<!-- no-WebGL / accessibility fallback -->
-<section id="fallback">
-  <div class="wrap" id="fallback-list">
-    <h2>Hi — I'm Anirudh.</h2>
-    <p class="sub">A personal universe. Here it is as a plain list.</p>
-    <ul id="fallbackList"></ul>
-  </div>
-</section>
+<!-- camera -->
+<symbol id="art-photo" viewBox="0 0 120 100">
+  <rect x="8" y="26" width="104" height="66" rx="12" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
+  <path d="M40 26l7-11h26l7 11" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="21" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
+  <circle cx="60" cy="60" r="12" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+  <circle cx="55" cy="55" r="3.5" fill="#F9FBF2"/>
+  <rect x="88" y="34" width="12" height="7" rx="2" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.5"/>
+  <circle cx="24" cy="38" r="2.6" fill="#0E1C36"/>
+</symbol>
 
-<div id="loading"><div><div class="l">entering the universe…</div><div class="b"><i></i></div></div></div>
+<!-- chess knight -->
+<symbol id="art-chess" viewBox="0 0 90 110">
+  <rect x="16" y="92" width="58" height="12" rx="3" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="22" y="82" width="46" height="12" rx="3" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+  <path d="M34 82c-2-16-12-16-14-30-3-18 10-26 20-30 1 6-3 8-2 12 3 4 10 2 16 7 10 8 12 22 12 41z"
+        fill="#0E1C36" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="35" cy="34" r="3" fill="#F9FBF2"/>
+  <path d="M26 44c6 1 9-2 11-6" fill="none" stroke="#F9FBF2" stroke-width="2.4" stroke-linecap="round"/>
+</symbol>
+
+<!-- cologne bottle -->
+<symbol id="art-cologne" viewBox="0 0 80 112">
+  <rect x="33" y="6" width="14" height="12" rx="2" fill="#0E1C36"/>
+  <rect x="29" y="16" width="22" height="12" rx="3" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="16" y="28" width="48" height="76" rx="12" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="24" y="52" width="32" height="40" rx="7" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.5"/>
+  <path d="M30 62h20M30 72h14" stroke="#0E1C36" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M40 32v14" stroke="#0E1C36" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="56" cy="40" r="3.4" fill="#F9FBF2" stroke="#0E1C36" stroke-width="2"/>
+</symbol>
+
+<!-- engineering & building: gear + bracket -->
+<symbol id="art-build" viewBox="0 0 108 104">
+  <g transform="translate(40 44)">
+    <path d="M0-30 6-27 10-30 15-25 12-19 16-15 22-16 24-9 18-6 18 0 24 3 22 10 16 9 12 15 15 20 10 25 4 22-2 25-7 20-11 15-7 10-13 9-15 3-9 0-15-6-13-12-7-16-11-20-7-25-1-22 4-25 10-20z"
+          transform="rotate(0)" fill="#F39237" display="none"/>
+    <g fill="#AFCBFF" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round">
+      <path d="M-4-34h8l2 7 7 2 5-5 6 6-5 5 2 7 7 2v8l-7 2-2 7 5 5-6 6-5-5-7 2-2 7h-8l-2-7-7-2-5 5-6-6 5-5-2-7-7-2v-8l7-2 2-7-5-5 6-6 5 5 7-2z"/>
+    </g>
+    <circle r="11" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
+    <circle r="4" fill="#0E1C36"/>
+  </g>
+  <g transform="translate(74 70)">
+    <rect x="-8" y="-8" width="30" height="12" rx="3" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+    <rect x="-8" y="4" width="12" height="26" rx="3" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+    <circle cx="16" cy="-2" r="2.6" fill="#0E1C36"/><circle cx="-2" cy="24" r="2.6" fill="#0E1C36"/>
+  </g>
+</symbol>
+
+<!-- poetry: open notebook -->
+<symbol id="art-poetry" viewBox="0 0 120 92">
+  <path d="M60 18C44 8 22 8 10 14v66c12-6 34-6 50 4z" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 18C76 8 98 8 110 14v66c-12-6-34-6-50 4z" fill="#FFEDE1" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 18v70" stroke="#0E1C36" stroke-width="3"/>
+  <path d="M20 30c8 0 16 1 24 5M20 42c8 0 16 1 24 5M20 54c6 0 12 1 18 4" stroke="#AFCBFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M100 30c-8 0-16 1-24 5M100 42c-8 0-16 1-24 5" stroke="#0E1C36" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M86 6l6 10-6 4-4-10z" fill="#AFCBFF" stroke="#0E1C36" stroke-width="2.5" stroke-linejoin="round"/>
+</symbol>
+
+<!-- drawing: sketchbook + pencil -->
+<symbol id="art-sketch" viewBox="0 0 110 100">
+  <rect x="12" y="14" width="74" height="78" rx="6" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="12" y="14" width="74" height="78" rx="6" fill="none" stroke="#0E1C36" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" transform="translate(4 0)" opacity=".5"/>
+  <path d="M26 70c6-26 18-34 24-20s16 6 18-6" fill="none" stroke="#AFCBFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 48a5 5 0 109.8 0" fill="none" stroke="#0E1C36" stroke-width="2.6" stroke-linecap="round"/>
+  <g transform="rotate(42 86 66)">
+    <rect x="80" y="20" width="12" height="52" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.6"/>
+    <path d="M80 72h12l-6 12z" fill="#0E1C36"/>
+    <rect x="80" y="12" width="12" height="9" fill="#AFCBFF" stroke="#0E1C36" stroke-width="2.6"/>
+  </g>
+</symbol>
+
+<!-- video games: handheld console -->
+<symbol id="art-games" viewBox="0 0 86 110">
+  <rect x="8" y="6" width="70" height="98" rx="14" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="18" y="16" width="50" height="40" rx="5" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="30" y="28" width="10" height="10" fill="#0E1C36"/><rect x="40" y="36" width="10" height="10" fill="#0E1C36"/>
+  <path d="M22 74h16M30 66v16" stroke="#0E1C36" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="56" cy="72" r="5" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.6"/>
+  <circle cx="66" cy="82" r="5" fill="#F9FBF2" stroke="#0E1C36" stroke-width="2.6"/>
+  <rect x="26" y="92" width="34" height="6" rx="3" fill="#0E1C36"/>
+</symbol>
+
+<!-- gym: dumbbell -->
+<symbol id="art-gym" viewBox="0 0 120 70">
+  <rect x="40" y="30" width="40" height="10" rx="3" fill="#0E1C36"/>
+  <rect x="20" y="14" width="16" height="42" rx="4" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="8" y="20" width="14" height="30" rx="4" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="84" y="14" width="16" height="42" rx="4" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3"/>
+  <rect x="98" y="20" width="14" height="30" rx="4" fill="#D7F9FF" stroke="#0E1C36" stroke-width="3"/>
+  <path d="M46 30c4-2 24-2 28 0" stroke="#F9FBF2" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+</symbol>
+
+<!-- food: plate -->
+<symbol id="art-food" viewBox="0 0 110 96">
+  <ellipse cx="55" cy="60" rx="50" ry="30" fill="#F9FBF2" stroke="#0E1C36" stroke-width="3"/>
+  <ellipse cx="55" cy="58" rx="34" ry="19" fill="#FFEDE1" stroke="#0E1C36" stroke-width="2.5"/>
+  <path d="M38 56c0-9 8-16 17-16s17 7 17 16" fill="#AFCBFF" stroke="#0E1C36" stroke-width="2.6"/>
+  <path d="M46 40c0-5 4-7 9-7s9 2 9 7" fill="#D7F9FF" stroke="#0E1C36" stroke-width="2.6"/>
+  <path d="M30 26c-3 6 1 10 0 14M40 20c-3 6 1 10 0 14" stroke="#0E1C36" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle cx="52" cy="54" r="2.4" fill="#0E1C36"/><circle cx="62" cy="50" r="2.4" fill="#0E1C36"/>
+</symbol>
+
+<!-- work: laptop w/ chart -->
+<symbol id="art-work" viewBox="0 0 120 92">
+  <rect x="18" y="10" width="84" height="58" rx="6" fill="#0E1C36"/>
+  <rect x="24" y="16" width="72" height="46" rx="3" fill="#D7F9FF"/>
+  <path d="M30 52l12-4 10-12 10 4 12-16 12-6" fill="none" stroke="#0E1C36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="18" r="3.4" fill="#AFCBFF"/>
+  <path d="M30 56h56" stroke="#AFCBFF" stroke-width="2" opacity=".6"/>
+  <path d="M8 68h104l-6 14a4 4 0 01-4 3H18a4 4 0 01-4-3z" fill="#AFCBFF" stroke="#0E1C36" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="50" y="68" width="20" height="4" rx="2" fill="#0E1C36"/>
+</symbol>
+
+</defs></svg>
 
 <script>
-/* ---- Data: the interests (shared by 3D scene + fallback) ---- */
-window.__INTERESTS__ = [
-  {id:"work",   name:"The work",     icon:"▦", eyebrow:"Tech · research · finance", color:"#0E79B2",
-   blurb:"AlphaForge Terminal, an econometrics paper, and a robot that draws. The projects, research, and markets side of me.", href:"https://github.com/aninav"},
-  {id:"chess",  name:"Chess",        icon:"♟", eyebrow:"The long game", color:"#FBFEF9",
-   blurb:"Openings I over-prepare, endgames I under-respect, and the long middlegame in between."},
-  {id:"cologne",name:"Cologne",      icon:"❦", eyebrow:"Composed by the note", color:"#BF1363",
-   blurb:"A small obsession with how a thing is built from parts you can't see — top notes, heart, base."},
-  {id:"build",  name:"Engineering",  icon:"⚙", eyebrow:"Building things", color:"#F39237",
-   blurb:"I like taking things apart and shipping them back better. Most of what I make starts as a problem I couldn't buy my way out of."},
-  {id:"poetry", name:"Poetry",       icon:"✎", eyebrow:"Lines, occasionally", color:"#FBFEF9",
-   blurb:"Occasionally I write things down. It's where a lot of the good ideas start before they become code."},
-  {id:"photo",  name:"Photography",  icon:"◎", eyebrow:"Sports, in frames", color:"#0E79B2",
-   blurb:"Sports photography — freezing the half-second on the court that nobody else caught."},
-  {id:"sketch", name:"Sketching",    icon:"✐", eyebrow:"Thinking in pencil", color:"#F39237",
-   blurb:"Drawing to think. A pencil is still the fastest prototyping tool I own."},
-  {id:"games",  name:"Video games",  icon:"✦", eyebrow:"Systems you play", color:"#BF1363",
-   blurb:"Games are just systems you learn by playing. Half of what I know about design I learned losing."},
-  {id:"gym",    name:"The gym",       icon:"⬟", eyebrow:"Progressive overload", color:"#F39237",
-   blurb:"Progressive overload — a principle I try to apply to roughly everything, not just the barbell."},
-  {id:"food",   name:"Food",         icon:"◍", eyebrow:"Opinions, strongly held", color:"#BF1363",
-   blurb:"Strong opinions, loosely cooked. Food is the one hobby that forgives you immediately."},
+/* ---------------- interest data ---------------- */
+const INTERESTS = [
+  {id:"work",    art:"art-work",    name:"The work",      eyebrow:"Tech · research · finance", chip:"#AFCBFF",
+   desc:"AlphaForge Terminal, an econometrics paper, and a robot that draws — the projects and markets side of me.",
+   href:"https://github.com/aninav", cta:"see the work ↗",
+   pos:[62,20,4,186,2.4], m:1},
+  {id:"photo",   art:"art-photo",   name:"Photography",   eyebrow:"Sports, in frames", chip:"#AFCBFF",
+   desc:"Sports photography — freezing the half-second on the court that nobody else managed to catch.",
+   pos:[15,19,-9,150,3.0], m:2},
+  {id:"cologne", art:"art-cologne", name:"Cologne",       eyebrow:"Composed by the note", chip:"#D7F9FF",
+   desc:"A quiet obsession with how a thing is built from parts you can't see — top notes, heart, base.",
+   pos:[85,24,8,96,3.4], m:3},
+  {id:"chess",   art:"art-chess",   name:"Chess",         eyebrow:"The long game", chip:"#0E1C36",
+   desc:"Openings I over-prepare, endgames I under-respect, and the long middlegame in between.",
+   pos:[9,50,-6,104,2.6], m:4},
+  {id:"gym",     art:"art-gym",     name:"The gym",       eyebrow:"Progressive overload", chip:"#AFCBFF",
+   desc:"Progressive overload — a principle I try to apply to roughly everything, not only the barbell.",
+   pos:[90,54,10,132,2.8], m:5},
+  {id:"sketch",  art:"art-sketch",  name:"Drawing",       eyebrow:"Thinking in pencil", chip:"#FFEDE1",
+   desc:"Drawing to think. A pencil is still the fastest prototyping tool I own.",
+   pos:[20,80,6,132,3.2], m:6},
+  {id:"poetry",  art:"art-poetry",  name:"Poetry",        eyebrow:"Lines, occasionally", chip:"#FFEDE1",
+   desc:"Now and then I write things down. It's where a lot of the ideas start before they ever become code.",
+   pos:[40,84,-5,138,2.2], m:7},
+  {id:"games",   art:"art-games",   name:"Video games",   eyebrow:"Systems you play", chip:"#AFCBFF",
+   desc:"Games are just systems you learn by playing. Half of what I know about design I learned losing.",
+   pos:[60,82,7,92,3.0], m:8},
+  {id:"build",   art:"art-build",   name:"Engineering",   eyebrow:"Building things", chip:"#D7F9FF",
+   desc:"Taking things apart and shipping them back better. Most of what I make starts as a problem I couldn't buy my way out of.",
+   pos:[30,56,-4,120,3.6], m:9},
+  {id:"food",    art:"art-food",    name:"Food",          eyebrow:"Strong opinions", chip:"#FFEDE1",
+   desc:"Loosely cooked, strongly held. The one hobby that forgives you immediately.",
+   pos:[82,80,-8,128,2.6], m:10},
 ];
-</script>
 
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-}}
-</script>
-
-<script type="module">
-let booted = false;
-
-/* graceful fallback if modules/WebGL fail to load */
-function showFallback(){
-  const fb = document.getElementById("fallback");
-  const list = document.getElementById("fallbackList");
-  if(!list.children.length){
-    window.__INTERESTS__.forEach(it=>{
-      const li=document.createElement("li");
-      const href = it.href ? ` <a href="${it.href}" target="_blank" rel="noopener" style="color:${it.color}">↗</a>` : "";
-      li.innerHTML = `<span class="ic" style="color:${it.color}">${it.icon}</span>`+
-        `<span class="nm">${it.name}${href}</span>`+
-        `<span class="ds">${it.blurb}</span>`;
-      list.appendChild(li);
-    });
-  }
-  fb.classList.add("on");
-  document.getElementById("loading").classList.add("gone");
-}
-setTimeout(()=>{ if(!booted) showFallback(); }, 7000);
-window.addEventListener("error", (e)=>{ if(!booted) showFallback(); });
-
-try {
-  const THREE = await import("three");
-  const { EffectComposer } = await import("three/addons/postprocessing/EffectComposer.js");
-  const { RenderPass }     = await import("three/addons/postprocessing/RenderPass.js");
-  const { UnrealBloomPass }= await import("three/addons/postprocessing/UnrealBloomPass.js");
-  const { OutputPass }     = await import("three/addons/postprocessing/OutputPass.js");
-
-  init(THREE, {EffectComposer, RenderPass, UnrealBloomPass, OutputPass});
-} catch (err){
-  console.error(err);
-  showFallback();
-}
-
-function init(THREE, PP){
-  booted = true;
-  const DATA = window.__INTERESTS__;
+(function(){
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const coarse = matchMedia("(pointer:coarse)").matches;
+  const grid = document.getElementById("grid");
+  const stage = document.getElementById("stage");
 
-  const canvas = document.getElementById("scene");
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:"high-performance"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0b0a0d, 0.05);
-
-  const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 100);
-  camera.position.set(0, 0, 9);
-  const camBaseZ = 9;
-
-  /* ---- lights (palette) ---- */
-  scene.add(new THREE.AmbientLight(0x3b2a20, 0.9));
-  const key = new THREE.DirectionalLight(0xffb066, 3.1);   // carrot key
-  key.position.set(4, 5, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x2f9bd6, 1.9);    // teal rim
-  rim.position.set(-6, -2, -4); scene.add(rim);
-  const fill = new THREE.PointLight(0xff5fa0, 1.5, 40);     // rose fill
-  fill.position.set(-2, 2, 4); scene.add(fill);
-  const warmCore = new THREE.PointLight(0xffa64d, 2.2, 30);
-  warmCore.position.set(0, 0, 1); scene.add(warmCore);
-
-  /* ---- materials helpers ---- */
-  const mat = (color, m=0.4, r=0.4, extra={}) => new THREE.MeshStandardMaterial(Object.assign({color, metalness:m, roughness:r}, extra));
-  const C = { ink:0x14121a, porcelain:0xFBFEF9, teal:0x0E79B2, rose:0xBF1363, carrot:0xF39237,
-              gold:0xE8B57A, steel:0x9aa3ad, wood:0xC98A4B, dark:0x201b26 };
-
-  /* =======================================================
-     OBJECT FACTORIES — each returns a THREE.Group
-     ======================================================= */
-  function lathePoints(pairs){ return pairs.map(p=>new THREE.Vector2(p[0],p[1])); }
-
-  function makeWork(){ // retro monitor w/ glowing chart screen (tech/research/finance)
-    const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(2.1,1.4,0.5), mat(C.dark,0.5,0.45));
-    g.add(body);
-    // screen canvas
-    const cv = document.createElement("canvas"); cv.width=512; cv.height=320;
-    const x = cv.getContext("2d");
-    x.fillStyle="#0a1620"; x.fillRect(0,0,512,320);
-    x.strokeStyle="rgba(255,255,255,.08)"; for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,i*80);x.lineTo(512,i*80);x.stroke();}
-    x.strokeStyle="#0E79B2"; x.lineWidth=5; x.beginPath();
-    const pts=[[20,260],[90,240],[150,250],[210,170],[280,195],[340,120],[410,90],[492,40]];
-    x.moveTo(pts[0][0],pts[0][1]); for(const p of pts) x.lineTo(p[0],p[1]); x.stroke();
-    x.fillStyle="rgba(14,121,178,.18)"; x.lineTo(492,300); x.lineTo(20,300); x.fill();
-    x.fillStyle="#F39237"; x.beginPath(); x.arc(492,40,7,0,7); x.fill();
-    x.fillStyle="#BF1363"; x.font="22px monospace"; x.fillText("alphaforge ▴ 13% CAGR",24,42);
-    const tex = new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace;
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.12),
-      new THREE.MeshStandardMaterial({map:tex, emissive:0x3a6f93, emissiveMap:tex, emissiveIntensity:1.1, roughness:.5}));
-    screen.position.z=0.26; g.add(screen);
-    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,0.5,16), mat(C.dark,0.6,0.4));
-    stand.position.y=-0.95; g.add(stand);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.08,24), mat(C.dark,0.6,0.4));
-    base.position.y=-1.2; g.add(base);
-    g.scale.setScalar(0.92);
-    return g;
-  }
-
-  function makePawn(){ // chess
-    const g=new THREE.Group();
-    const prof = lathePoints([[0,-1.1],[0.55,-1.1],[0.5,-0.95],[0.28,-0.8],[0.34,-0.3],[0.2,0.0],[0.38,0.15],[0.2,0.35],[0.26,0.5],[0.42,0.72],[0,0.95]]);
-    const body = new THREE.Mesh(new THREE.LatheGeometry(prof,48), mat(C.porcelain,0.1,0.35));
-    g.add(body); g.scale.setScalar(0.9); return g;
-  }
-
-  function makeBottle(){ // cologne — glassy
-    const g=new THREE.Group();
-    const prof = lathePoints([[0,-0.9],[0.55,-0.9],[0.6,-0.4],[0.6,0.4],[0.5,0.62],[0.18,0.7],[0.18,0.9]]);
-    const glass = new THREE.Mesh(new THREE.LatheGeometry(prof,48),
-      new THREE.MeshPhysicalMaterial({color:0xBF1363, metalness:0, roughness:0.08, transmission:0.92, thickness:0.8, ior:1.4, clearcoat:1, attenuationColor:0xBF1363, attenuationDistance:1.2}));
-    g.add(glass);
-    const juice = new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.9,32),
-      new THREE.MeshStandardMaterial({color:0xE0557F, emissive:0x8a0f45, emissiveIntensity:.4, roughness:.3, transparent:true, opacity:.85}));
-    juice.position.y=-0.3; g.add(juice);
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.42,24), mat(C.gold,0.9,0.25));
-    cap.position.y=1.08; g.add(cap);
-    g.scale.setScalar(0.92); return g;
-  }
-
-  function makeGear(){ // engineering
-    const g=new THREE.Group();
-    const shape=new THREE.Shape(); const teeth=12, ro=1, ri=0.78;
-    for(let i=0;i<teeth;i++){
-      const a0=(i/teeth)*Math.PI*2, a1=((i+0.5)/teeth)*Math.PI*2, a2=((i+1)/teeth)*Math.PI*2;
-      const p=(r,a)=>[Math.cos(a)*r,Math.sin(a)*r];
-      if(i===0) shape.moveTo(...p(ro,a0)); else shape.lineTo(...p(ro,a0));
-      shape.lineTo(...p(ro,a1)); shape.lineTo(...p(ri,a1)); shape.lineTo(...p(ri,a2));
-    }
-    const hole=new THREE.Path(); hole.absarc(0,0,0.34,0,Math.PI*2,true); shape.holes.push(hole);
-    const geo=new THREE.ExtrudeGeometry(shape,{depth:0.3,bevelEnabled:true,bevelThickness:0.05,bevelSize:0.05,bevelSegments:2});
-    geo.center();
-    const m=new THREE.Mesh(geo, mat(C.carrot,0.85,0.3)); g.add(m);
-    g.scale.setScalar(0.95); return g;
-  }
-
-  function makeBook(){ // poetry
-    const g=new THREE.Group();
-    const cover=mat(0x7a1540,0.2,0.6);
-    const left=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.08,1.4), cover);
-    const right=left.clone();
-    left.position.set(-0.56,0,0); left.rotation.z=0.12;
-    right.position.set(0.56,0,0); right.rotation.z=-0.12;
-    g.add(left,right);
-    const pageMat=mat(C.porcelain,0,0.9);
-    const lp=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.05,1.3), pageMat);
-    const rp=lp.clone();
-    lp.position.set(-0.54,0.07,0); lp.rotation.z=0.12;
-    rp.position.set(0.54,0.07,0); rp.rotation.z=-0.12;
-    g.add(lp,rp);
-    // ink lines
-    const line=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.02,0.04), mat(C.ink,0,1));
-    for(let i=0;i<3;i++){const l=line.clone(); l.position.set(0.54,0.1,-0.3+i*0.22); l.rotation.z=-0.12; g.add(l);}
-    g.rotation.x=-0.5; g.scale.setScalar(0.95); return g;
-  }
-
-  function makeCamera(){ // sports photography
-    const g=new THREE.Group();
-    const body=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.1,0.8), mat(0x1c1a20,0.5,0.5));
-    g.add(body);
-    const grip=new THREE.Mesh(new THREE.BoxGeometry(0.4,1.1,0.85), mat(0x111015,0.4,0.6));
-    grip.position.x=-0.85; g.add(grip);
-    const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.52,0.3,36), mat(C.steel,0.9,0.3));
-    ring.rotation.x=Math.PI/2; ring.position.z=0.5; ring.position.x=0.15; g.add(ring);
-    const lens=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.46,0.5,36), mat(0x0d0d10,0.6,0.4));
-    lens.rotation.x=Math.PI/2; lens.position.z=0.72; lens.position.x=0.15; g.add(lens);
-    const glass=new THREE.Mesh(new THREE.CircleGeometry(0.36,32),
-      new THREE.MeshStandardMaterial({color:0x0E79B2, metalness:1, roughness:0.1, emissive:0x08324a, emissiveIntensity:.6}));
-    glass.position.z=0.98; glass.position.x=0.15; g.add(glass);
-    const flash=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.18,0.1), mat(C.porcelain,0.2,0.5));
-    flash.position.set(0.15,0.64,0.2); g.add(flash);
-    const shutter=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.12,20), mat(C.carrot,0.5,0.4));
-    shutter.position.set(-0.55,0.62,0.2); g.add(shutter);
-    g.scale.setScalar(0.82); return g;
-  }
-
-  function makePencil(){ // sketching
-    const g=new THREE.Group();
-    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,2.0,6), mat(C.carrot,0.3,0.5));
-    g.add(barrel);
-    const wood=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.0,0.34,6), mat(C.wood,0.1,0.7));
-    wood.position.y=-1.17; g.add(wood);
-    const tip=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.0,0.14,6), mat(C.ink,0.1,0.6));
-    tip.position.y=-1.34; g.add(tip);
-    const band=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.12,18), mat(C.steel,1,0.3));
-    band.position.y=1.06; g.add(band);
-    const eraser=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.16,18), mat(C.rose,0.1,0.7));
-    eraser.position.y=1.2; g.add(eraser);
-    g.rotation.z=0.5; g.scale.setScalar(0.95); return g;
-  }
-
-  function makeController(){ // video games
-    const g=new THREE.Group();
-    const body=new THREE.Mesh(new THREE.SphereGeometry(0.6,32,24), mat(0x24222b,0.3,0.55));
-    body.scale.set(1.7,0.9,0.7); g.add(body);
-    const gripL=new THREE.Mesh(new THREE.SphereGeometry(0.34,24,20), mat(0x24222b,0.3,0.55));
-    gripL.scale.set(1,1.3,0.9); gripL.position.set(-0.78,-0.28,0); gripL.rotation.z=0.5; g.add(gripL);
-    const gripR=gripL.clone(); gripR.position.x=0.78; gripR.rotation.z=-0.5; g.add(gripR);
-    const stick=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.15,0.12,20), mat(0x111015,0.4,0.6));
-    const sL=stick.clone(); sL.position.set(-0.42,0.18,0.42); sL.rotation.x=Math.PI/2*0.1; g.add(sL);
-    const sR=stick.clone(); sR.position.set(0.42,0.18,0.42); g.add(sR);
-    const btns=[C.rose,C.carrot,C.teal,C.porcelain];
-    btns.forEach((c,i)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,16), mat(c,0.3,0.4,{emissive:c,emissiveIntensity:.25}));
-      const a=i*Math.PI/2; b.position.set(0.58+Math.cos(a)*0.16,0.2+Math.sin(a)*0.16,0.44); g.add(b);});
-    g.rotation.x=-0.35; g.scale.setScalar(0.92); return g;
-  }
-
-  function makeDumbbell(){ // gym
-    const g=new THREE.Group();
-    const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,1.5,20), mat(C.steel,1,0.3));
-    bar.rotation.z=Math.PI/2; g.add(bar);
-    const plate=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.28,32), mat(0x1b1a20,0.6,0.4));
-    const pL=plate.clone(); pL.rotation.z=Math.PI/2; pL.position.x=-0.7; g.add(pL);
-    const pR=plate.clone(); pR.rotation.z=Math.PI/2; pR.position.x=0.7; g.add(pR);
-    const plate2=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.22,32), mat(0x1b1a20,0.6,0.4));
-    const p2L=plate2.clone(); p2L.rotation.z=Math.PI/2; p2L.position.x=-0.95; g.add(p2L);
-    const p2R=plate2.clone(); p2R.rotation.z=Math.PI/2; p2R.position.x=0.95; g.add(p2R);
-    g.rotation.z=0.35; g.rotation.x=0.2; g.scale.setScalar(0.92); return g;
-  }
-
-  function makeApple(){ // food
-    const g=new THREE.Group();
-    const body=new THREE.Mesh(new THREE.SphereGeometry(0.72,32,28), mat(0xC0203F,0.1,0.35,{clearcoat:1}));
-    body.scale.set(1.05,0.95,1.05); g.add(body);
-    const dimple=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,16), mat(0x7a1226,0,0.6));
-    dimple.position.y=0.66; dimple.scale.y=0.5; g.add(dimple);
-    const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.05,0.3,10), mat(C.wood,0,0.8));
-    stem.position.y=0.84; stem.rotation.z=0.2; g.add(stem);
-    const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.14,12,8), mat(0x4a8f3a,0.1,0.6));
-    leaf.scale.set(1.3,0.25,0.7); leaf.position.set(0.16,0.86,0); leaf.rotation.z=-0.4; g.add(leaf);
-    g.scale.setScalar(0.92); return g;
-  }
-
-  const FACTORY = {work:makeWork,chess:makePawn,cologne:makeBottle,build:makeGear,poetry:makeBook,
-                   photo:makeCamera,sketch:makePencil,games:makeController,gym:makeDumbbell,food:makeApple};
-
-  /* composed, asymmetric placement (x,y,z,scale) */
-  const POS = {
-    work:   [ 0.0,  0.15,  0.2, 1.15],
-    chess:  [-2.7,  1.15, -0.6, 0.72],
-    cologne:[ 2.55, 1.0,  -0.3, 0.72],
-    build:  [-3.0, -1.15, -1.3, 0.7 ],
-    poetry: [ 2.95,-0.7,  -1.1, 0.78],
-    photo:  [-1.5,  1.9,   0.7, 0.62],
-    sketch: [ 1.7,  1.95,  0.3, 0.7 ],
-    games:  [-2.2, -0.45,  0.9, 0.72],
-    gym:    [ 2.25,-1.75,  0.5, 0.66],
-    food:   [ 0.65,-2.0,   0.7, 0.66],
-  };
-
-  const world = new THREE.Group(); scene.add(world);
-  const pickables = [];
-  DATA.forEach(d=>{
-    const grp = FACTORY[d.id]();
-    const p = POS[d.id];
-    grp.position.set(p[0],p[1],p[2]);
-    grp.scale.multiplyScalar(p[3]);
-    grp.userData = {
-      data:d, base:new THREE.Vector3(p[0],p[1],p[2]),
-      baseScale:grp.scale.x, rot:new THREE.Vector3((Math.random()-.5)*0.3,(Math.random()-.5)*0.4,(Math.random()-.5)*0.2),
-      bob:Math.random()*Math.PI*2, bobAmp:0.06+Math.random()*0.06, spin:(Math.random()-.5)*0.14,
-      hoverT:0, emBase:[], dim:0
-    };
-    grp.traverse(o=>{ if(o.isMesh && o.material && "emissiveIntensity" in o.material){ grp.userData.emBase.push([o.material, o.material.emissiveIntensity]); } });
-    world.add(grp); pickables.push(grp);
+  /* build objects */
+  INTERESTS.forEach((it,i)=>{
+    const [x,y,r,s,d]=it.pos;
+    const b=document.createElement("button");
+    b.className="obj"; b.type="button"; b.dataset.id=it.id; b.dataset.depth=d;
+    b.setAttribute("aria-label", it.name+" — "+it.eyebrow);
+    b.style.cssText=`--x:${x}%;--y:${y}%;--r:${r}deg;--s:${s}px;--bd:${6+i*0.4}s;--ad:${-i*0.6}s`;
+    b.innerHTML=`<span class="in"><svg viewBox="0 0 120 112"><use href="#${it.art}"/></svg></span><span class="tag">${it.name}</span>`;
+    // fit viewBox to each symbol: use the symbol's own viewBox by referencing it directly
+    b.querySelector("svg").setAttribute("viewBox", document.getElementById(it.art).getAttribute("viewBox"));
+    grid.appendChild(b);
   });
 
-  /* ---- postprocessing ---- */
-  const composer = new PP.EffectComposer(renderer);
-  composer.addPass(new PP.RenderPass(scene, camera));
-  const bloom = new PP.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight), 0.62, 0.6, 0.82);
-  composer.addPass(bloom);
-  composer.addPass(new PP.OutputPass());
+  /* entrance */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    stage.classList.add("lit");
+    document.getElementById("identity").classList.add("in");
+  }));
 
-  /* ---- interaction ---- */
-  const ray = new THREE.Raycaster();
-  const pointer = new THREE.Vector2(-2,-2);
-  const target = {x:0,y:0};       // parallax target
-  const curTilt = {x:0,y:0};
-  let hovered=null, focused=null;
-  const labelEl=document.getElementById("label");
-  const curEl=document.getElementById("cur");
-  const card=document.getElementById("card");
-
-  function topGroup(obj){ while(obj && obj.parent!==world) obj=obj.parent; return obj; }
-
-  addEventListener("pointermove", e=>{
-    pointer.x = (e.clientX/innerWidth)*2-1;
-    pointer.y = -(e.clientY/innerHeight)*2+1;
-    target.x = (e.clientX/innerWidth-0.5);
-    target.y = (e.clientY/innerHeight-0.5);
-    if(curEl){ curEl.style.left=e.clientX+"px"; curEl.style.top=e.clientY+"px"; }
-  }, {passive:true});
-
-  function setHover(g){
-    if(hovered===g) return;
-    hovered=g;
-    if(g && !focused){
-      const d=g.userData.data;
-      labelEl.textContent=d.name; labelEl.classList.add("on");
-      curEl && curEl.classList.add("hot");
-      document.body.style.cursor = coarse ? "pointer" : "none";
-    } else {
-      labelEl.classList.remove("on");
-      curEl && curEl.classList.remove("hot");
-    }
+  /* parallax (desktop only) */
+  const objs=[...document.querySelectorAll(".obj")];
+  if(!reduce && !coarse){
+    let tx=0,ty=0,cx=0,cy=0;
+    addEventListener("pointermove",e=>{ tx=(e.clientX/innerWidth-.5); ty=(e.clientY/innerHeight-.5); },{passive:true});
+    (function loop(){
+      cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
+      objs.forEach(o=>{ const d=parseFloat(o.dataset.depth); o.style.setProperty("--px",(cx*d*10).toFixed(2)+"px"); o.style.setProperty("--py",(cy*d*10).toFixed(2)+"px"); });
+      requestAnimationFrame(loop);
+    })();
   }
 
-  function focusOn(g){
-    focused=g; const d=g.userData.data;
-    card.querySelector(".eyebrow").textContent=d.eyebrow;
-    card.querySelector(".eyebrow").style.color=d.color;
-    card.querySelector("h2").textContent=d.name;
-    card.querySelector(".desc").textContent=d.blurb;
-    const more=card.querySelector(".more");
-    if(d.href){ more.style.display="inline-flex"; more.href=d.href; more.textContent = d.id==="work" ? "see the work ↗" : "explore ↗"; }
-    else { more.style.display="none"; }
-    card.classList.add("on");
-    labelEl.classList.remove("on");
-  }
-  function clearFocus(){ focused=null; card.classList.remove("on"); }
-
-  addEventListener("pointerdown", e=>{
-    if(card.contains(e.target)) return;
-    // read coords straight from the event so taps (no preceding move) pick correctly
-    pointer.x = (e.clientX/innerWidth)*2-1;
-    pointer.y = -(e.clientY/innerHeight)*2+1;
-    ray.setFromCamera(pointer, camera);
-    const hits = ray.intersectObjects(pickables, true);
-    if(hits.length){ const g=topGroup(hits[0].object); if(g){ focusOn(g); } }
-    else clearFocus();
-  });
-  document.getElementById("cardClose").addEventListener("click", clearFocus);
-  addEventListener("keydown", e=>{ if(e.key==="Escape") clearFocus(); });
-  document.getElementById("worklink").addEventListener("click", e=>{ e.preventDefault(); const g=pickables.find(p=>p.userData.data.id==="work"); if(g) focusOn(g); });
-
-  /* ---- resize ---- */
-  addEventListener("resize", ()=>{
-    camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight);
-    bloom.setSize(innerWidth,innerHeight);
-  });
-
-  /* ---- intro + loading ---- */
-  const intro=document.getElementById("intro");
-  const loading=document.getElementById("loading");
-  setTimeout(()=>loading.classList.add("gone"), 650);
-  setTimeout(()=>intro.classList.add("show"), 900);
-  setTimeout(()=>intro.classList.remove("show"), 4200);
-
-  /* ---- device tilt on mobile ---- */
-  if(coarse){
-    addEventListener("deviceorientation", e=>{
-      target.x = Math.max(-0.5,Math.min(0.5,(e.gamma||0)/45));
-      target.y = Math.max(-0.5,Math.min(0.5,(e.beta||0)/90 - 0.3));
-    });
+  /* custom cursor */
+  const cur=document.getElementById("cur");
+  if(cur && !coarse){
+    addEventListener("pointermove",e=>{ cur.style.left=e.clientX+"px"; cur.style.top=e.clientY+"px"; },{passive:true});
+    objs.forEach(o=>{ o.addEventListener("pointerenter",()=>cur.classList.add("ring")); o.addEventListener("pointerleave",()=>cur.classList.remove("ring")); });
   }
 
-  /* ---- loop ---- */
-  const clock=new THREE.Clock();
-  const v=new THREE.Vector3();
-  function tick(){
-    const t=clock.getElapsedTime();
-    const dt=Math.min(clock.getDelta(),0.05);
+  /* detail panel */
+  const scrim=document.getElementById("scrim"), panel=document.getElementById("panel");
+  const elNo=document.getElementById("panelNo"), elEye=document.getElementById("panelEye"),
+        elTitle=document.getElementById("panelTitle"), elDesc=document.getElementById("panelDesc"),
+        elCta=document.getElementById("panelCta"), elArt=document.getElementById("panelArt");
+  let lastFocus=null;
 
-    // parallax tilt (damped)
-    curTilt.x += ((-target.y*0.5) - curTilt.x)*0.05;
-    curTilt.y += (( target.x*0.7) - curTilt.y)*0.05;
-    world.rotation.x = curTilt.x;
-    world.rotation.y = curTilt.y + (reduce?0:t*0.035);
-
-    // hover pick (skip while focused)
-    if(!focused){
-      ray.setFromCamera(pointer, camera);
-      const hits = ray.intersectObjects(pickables, true);
-      setHover(hits.length ? topGroup(hits[0].object) : null);
-    } else setHover(null);
-
-    // per-object motion + hover/focus states
-    pickables.forEach(g=>{
-      const u=g.userData;
-      if(!reduce){
-        g.rotation.x += u.spin*dt*0.6 + u.rot.x*dt;
-        g.rotation.y += u.spin*dt + u.rot.y*dt;
-        g.position.y = u.base.y + Math.sin(t*0.6+u.bob)*u.bobAmp;
-      }
-      const isHot = (g===hovered) || (g===focused);
-      u.hoverT += ((isHot?1:0)-u.hoverT)*0.12;
-      const s=u.baseScale*(1+u.hoverT*0.16);
-      g.scale.setScalar(s);
-      // dim others when something is focused
-      const wantDim = focused && g!==focused ? 1 : 0;
-      u.dim += (wantDim-u.dim)*0.1;
-      u.emBase.forEach(([m,base])=>{ m.emissiveIntensity = base*(1+u.hoverT*1.2) * (1-u.dim*0.75); });
-    });
-
-    // label follows hovered object
-    if(hovered && !focused){
-      hovered.getWorldPosition(v); v.project(camera);
-      labelEl.style.left=((v.x*0.5+0.5)*innerWidth)+"px";
-      labelEl.style.top =((-v.y*0.5+0.5)*innerHeight)+"px";
-    }
-
-    // camera easing toward focus
-    const dollyZ = focused ? camBaseZ-1.4 : camBaseZ;
-    camera.position.z += (dollyZ-camera.position.z)*0.06;
-    if(focused){
-      focused.getWorldPosition(v);
-      camera.position.x += (v.x*0.35-camera.position.x)*0.06;
-      camera.position.y += (v.y*0.35-camera.position.y)*0.06;
-    } else {
-      camera.position.x += (0-camera.position.x)*0.06;
-      camera.position.y += (0-camera.position.y)*0.06;
-    }
-    camera.lookAt(0,0,0);
-
-    composer.render();
-    requestAnimationFrame(tick);
+  function open(id){
+    const it=INTERESTS.find(x=>x.id===id); if(!it) return;
+    lastFocus=document.activeElement;
+    elNo.textContent=String(it.m).padStart(2,"0")+" / 10";
+    elEye.textContent=it.eyebrow; panel.style.setProperty("--chip",it.chip);
+    elTitle.textContent=it.name; elDesc.textContent=it.desc;
+    elArt.innerHTML=`<svg viewBox="${document.getElementById(it.art).getAttribute('viewBox')}"><use href="#${it.art}"/></svg>`;
+    elArt.querySelector("svg").style.width="100%";
+    if(it.href){ elCta.style.display="inline-flex"; elCta.href=it.href; elCta.textContent=it.cta||"explore ↗"; }
+    else elCta.style.display="none";
+    scrim.classList.add("on"); panel.classList.add("on");
+    document.getElementById("panelClose").focus();
+    document.body.style.overflow="hidden";
   }
-  tick();
-}
+  function close(){
+    scrim.classList.remove("on"); panel.classList.remove("on");
+    document.body.style.overflow="";
+    if(lastFocus) lastFocus.focus();
+  }
+  objs.forEach(o=>o.addEventListener("click",()=>open(o.dataset.id)));
+  scrim.addEventListener("click",close);
+  document.getElementById("panelClose").addEventListener("click",close);
+  addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  document.getElementById("worklink").addEventListener("click",e=>{ e.preventDefault(); open("work"); });
+})();
 </script>
 </body>
 </html>
