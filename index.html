@@ -55,7 +55,7 @@
   ul.wins{ list-style:none; display:flex; flex-direction:column; gap:10px; }
   ul.wins li{ position:relative; padding-left:20px; }
   ul.wins li::before{ content:"•"; position:absolute; left:4px; color:var(--faint); }
-  .logo{ height:16px; width:auto; vertical-align:-0.2em; margin:0 1px; border-radius:3px; }
+  .logo{ height:22px; width:auto; vertical-align:-0.32em; margin:0 2px; border-radius:3px; }
 
   /* sub tabs */
   .subtabs{ display:flex; justify-content:center; gap:20px; margin:30px 0 18px; font-size:12px; }
@@ -79,6 +79,13 @@
   .made{ display:flex; flex-direction:column; gap:10px; }
   .interests{ color:var(--text); line-height:1.9; }
   .soon{ color:var(--faint); font-style:italic; }
+
+  /* mindset — bordered box */
+  .quotebox{ border:0.8px solid #6e7478; padding:26px 30px; margin-top:28px; }
+  .quotebox p{ font-size:13px; font-weight:300; line-height:1.62; color:var(--text); margin:0 0 15px; }
+  .quotebox p:last-child{ margin-bottom:0; }
+  .quotebox p.cited{ font-style:italic; font-size:12.5px; }
+
   .footer{ margin-top:48px; text-align:center; color:var(--faint); font-size:12px; }
 
   @media (max-width:420px){ .rtop{ flex-direction:column; gap:2px; } .role{ white-space:normal; } }
@@ -167,22 +174,30 @@
 
     <p class="label">stuff i&rsquo;ve made:</p>
     <div class="made">
-      <div>AlphaForge Terminal — quant research platform</div>
-      <div>Vectorizer — a robot that draws your photos</div>
-      <div>Mathify — an AI math tutor</div>
-      <div>Bulletproof — interview-prep chrome extension</div>
+      <div><span class="co">AlphaForge Terminal</span> <span class="role">quant research platform</span></div>
+      <div><span class="co">Plotline</span> <span class="role">a robot that draws your photos</span></div>
+      <div><span class="co">Accord</span> <span class="role">a fragrance discovery app</span></div>
+      <div><span class="co">Bulletproof</span> <span class="role">interview-prep chrome extension</span></div>
     </div>
-
-    <p class="label">other things i&rsquo;m into:</p>
-    <p class="interests">chess · cologne · engineering · poetry · sports photography · drawing · video games · tennis · the gym · food</p>
   </section>
 
   <!-- MINDSET -->
   <section data-panel="mindset" hidden>
-    <p class="intro soon" style="margin-top:34px;">— mindset. coming soon.</p>
+    <div class="quotebox">
+      <p>pressure is a privilege</p>
+      <p class="cited">"he who has a why to live can bear almost any how" - Friedrich Nietzsche</p>
+      <p>the race to success is crowded — most people aren't even racing</p>
+      <p>the only thing i'll regret is not trying</p>
+      <p>make mistakes fast, fix them even faster</p>
+      <p>consistency, consistency, consistency</p>
+      <p>think from first principles</p>
+      <p>choose people who choose you</p>
+      <p class="cited">"the greatest successes come from having the freedom to fail" - Mark Zuckerberg</p>
+      <p>birds born in a cage think flying is an illness</p>
+    </div>
   </section>
 
-  <p class="footer">that&rsquo;s about it.</p>
+  <p class="footer" id="visits-line" hidden>site visits: <span id="visits"></span></p>
 
 </div>
 
@@ -201,6 +216,16 @@
     subs.forEach(s => s.hidden = (s.dataset.sub !== t.dataset.subtab));
     subtabs.forEach(x => x.classList.toggle('active', x === t));
   }));
+  // site visits (free global counter)
+  fetch('https://abacus.jasoncameron.dev/hit/anirudhnaveen/site')
+    .then(r => r.json())
+    .then(d => {
+      if (d && typeof d.value === 'number') {
+        document.getElementById('visits').textContent = d.value.toLocaleString();
+        document.getElementById('visits-line').hidden = false;
+      }
+    })
+    .catch(() => {});
 </script>
 </body>
 </html>
